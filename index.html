@@ -276,7 +276,8 @@
         .msg-wrapper.other { align-items: flex-start; }
         .msg {
             max-width: 82%; padding: 10px 16px; font-size: 0.95rem; line-height: 1.45; word-wrap: break-word; position: relative;
-            cursor: pointer; user-select: text; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06); transition: background-color 0.2s;
+            cursor: pointer; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: pan-y;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06); transition: background-color 0.2s;
         }
         .msg.other { background: #f2f4f7; color: #111827; border-radius: 18px 18px 18px 6px; }
         .msg.me { background: var(--bubble-me-bg, linear-gradient(135deg, #4ba2e8, #2563eb)); color: var(--bubble-me-color, #ffffff); border-radius: 18px 18px 6px 18px; }
@@ -297,6 +298,7 @@
         .msg.sticker-msg {
             background: transparent !important; box-shadow: none !important;
             padding: 2px 4px !important; max-width: 78%;
+            -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
         }
         .msg.sticker-msg .msg-footer {
             background: rgba(15, 23, 42, 0.58); color: #ffffff !important;
@@ -307,7 +309,7 @@
             width: 118px; height: 118px; object-fit: contain; display: block;
             filter: drop-shadow(0 3px 8px rgba(15, 23, 42, 0.16));
             animation: stickerPopIn 0.24s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            user-select: none;
+            user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none;
         }
         .sticker-lottie-host { overflow: hidden; }
         @keyframes stickerPopIn {
@@ -343,17 +345,17 @@
         .wp-dot:nth-child(2) { animation-delay: -0.16s; }
         @keyframes wpBounceDot { 0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; } 40% { transform: scale(1.1); opacity: 1; } }
 
-        .reaction-container { position: absolute; bottom: -10px; right: 12px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 2px 7px; font-size: 0.8rem; display: flex; gap: 2px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); z-index: 5; cursor: pointer; }
+        .reaction-container { position: absolute; bottom: -10px; right: 12px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 2px 7px; font-size: 0.82rem; display: flex; gap: 2px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); z-index: 5; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
         .msg.me .reaction-container { left: 12px; right: auto; }
-        .action-menu { position: absolute; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; bottom: 105%; z-index: 40; box-shadow: 0 10px 25px rgba(0,0,0,0.12); width: 220px; }
-        .msg.me .action-menu { right: 0; }
-        .msg.other .action-menu { left: 0; }
-        .emoji-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; border-bottom: 1px solid #f1f3f6; padding-bottom: 6px; justify-items: center; }
-        .emoji-grid span { cursor: pointer; font-size: 1.25rem; padding: 4px; border-radius: 8px; transition: transform 0.12s ease, background 0.12s ease; }
-        .emoji-grid span:hover { transform: scale(1.25); }
-        .emoji-grid span.active-rxn { background: #dbeafe; box-shadow: 0 0 0 1.5px #3b82f6; }
-        .dark-mode .emoji-grid span.active-rxn { background: rgba(59, 130, 246, 0.28); }
-        .action-menu button.menu-btn { background: transparent; border: none; color: #374151; font-size: 0.88rem; text-align: left; cursor: pointer; padding: 6px 8px; border-radius: 6px; display: flex; align-items: center; gap: 8px; width: 100%; font-family: inherit; }
+        .action-menu-backdrop { position: absolute; inset: 0; z-index: 940; background: rgba(15, 23, 42, 0.08); touch-action: manipulation; }
+        .action-menu { position: absolute; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; z-index: 950; box-shadow: 0 12px 30px rgba(0,0,0,0.18); width: min(264px, calc(100% - 20px)); max-width: calc(100% - 20px); touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+        .emoji-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; border-bottom: 1px solid #f1f3f6; padding-bottom: 6px; justify-items: center; }
+        .emoji-grid button.emoji-rxn-btn { appearance: none; border: none; background: transparent; cursor: pointer; font-size: 1.3rem; line-height: 1; width: 100%; min-height: 38px; padding: 4px; border-radius: 10px; display: flex; align-items: center; justify-content: center; transition: transform 0.12s ease, background 0.12s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+        .emoji-grid button.emoji-rxn-btn:hover, .emoji-grid button.emoji-rxn-btn:active { transform: scale(1.18); background: #f1f5f9; }
+        .dark-mode .emoji-grid button.emoji-rxn-btn:hover, .dark-mode .emoji-grid button.emoji-rxn-btn:active { background: #374151; }
+        .emoji-grid button.emoji-rxn-btn.active-rxn { background: #dbeafe; box-shadow: 0 0 0 1.5px #3b82f6; }
+        .dark-mode .emoji-grid button.emoji-rxn-btn.active-rxn { background: rgba(59, 130, 246, 0.28); }
+        .action-menu button.menu-btn { background: transparent; border: none; color: #374151; font-size: 0.9rem; text-align: left; cursor: pointer; padding: 8px 10px; border-radius: 8px; display: flex; align-items: center; gap: 8px; width: 100%; font-family: inherit; touch-action: manipulation; }
         .action-menu button.menu-btn:hover { background: #f3f4f6; color: #4ba2e8; }
 
         .top-active-bar { background: #f8fafc; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #4ba2e8; border-top: 1px solid #e5e7eb; }
@@ -362,7 +364,7 @@
         .top-active-text { color: #6b7280; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .close-top-bar { background: transparent; border: none; color: #9ca3af; font-size: 1.15rem; cursor: pointer; padding: 2px 6px; }
 
-        .input-area-wrapper { display: flex; flex-direction: column; background: #ffffff; flex-shrink: 0; border-top: 1px solid #f1f3f6; z-index: 20; }
+        .input-area-wrapper { display: flex; flex-direction: column; background: #ffffff; flex-shrink: 0; border-top: 1px solid #f1f3f6; z-index: 20; width: 100%; max-width: 100%; min-width: 0; overflow-x: hidden; }
         .uploading-banner { background: #4ba2e8; color: #ffffff; text-align: center; font-size: 0.78rem; font-weight: 600; padding: 6px; }
         .uploading-banner.recording { background: #ef4444; }
         .input-bar { display: flex; align-items: center; padding: 8px 10px; gap: 8px; background: #ffffff; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
@@ -380,9 +382,10 @@
         .dark-mode .sticker-toggle-btn:hover, .dark-mode .sticker-toggle-btn.active { color: #60a5fa; background: rgba(96, 165, 250, 0.15); }
         .sticker-picker-panel {
             background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; flex-direction: column;
-            max-height: 315px; flex-shrink: 0; z-index: 22;
+            width: 100%; max-width: 100%; min-width: 0; overflow-x: hidden;
+            max-height: min(46dvh, 330px); flex-shrink: 0; z-index: 22;
         }
-        .sticker-picker-panel.tagging-open { max-height: 395px; }
+        .sticker-picker-panel.tagging-open { max-height: min(56dvh, 405px); }
         .dark-mode .sticker-picker-panel { background: #111827; border-top-color: #374151; }
         .sticker-tabs-bar-wrap {
             display: flex; align-items: center; border-bottom: 1px solid #e2e8f0;
@@ -532,21 +535,28 @@
         }
         .dark-mode .tagger-custom-input { background: #1f2937; border-color: #4b5563; color: #f8fafc; }
         .sticker-grid {
-            display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 10px;
-            overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px;
+            width: 100%; box-sizing: border-box; overflow-y: auto; overflow-x: hidden;
+            -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
         }
         .sticker-item-btn {
-            background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 6px 4px;
-            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+            background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 8px 6px;
+            width: 100%; min-width: 0; box-sizing: border-box; overflow: hidden;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
             cursor: pointer; transition: transform 0.12s ease, border-color 0.12s ease;
-            contain: content; content-visibility: auto; contain-intrinsic-size: 86px; position: relative;
+            position: relative; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
         }
         .sticker-item-btn.tag-mode { border: 1.5px dashed #60a5fa; }
         .sticker-item-btn.tag-selected { border: 2px solid #2563eb; background: #eff6ff; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2); }
         .dark-mode .sticker-item-btn.tag-selected { background: rgba(37, 99, 235, 0.22); border-color: #60a5fa; }
-        .sticker-item-btn:hover { transform: scale(1.04); border-color: #93c5fd; }
+        .sticker-item-btn:hover { transform: scale(1.03); border-color: #93c5fd; }
         .sticker-item-btn:active { transform: scale(0.95); }
-        .sticker-item-btn img, .sticker-item-btn video, .sticker-lottie-box { width: 62px; height: 62px; object-fit: contain; pointer-events: none; display: block; }
+        .sticker-item-btn img, .sticker-item-btn video, .sticker-lottie-box { width: 68px; height: 68px; max-width: 100%; object-fit: contain; pointer-events: none; display: block; }
+        @media (max-width: 360px) {
+            .sticker-grid { gap: 6px; padding: 8px; }
+            .sticker-item-btn { padding: 6px 4px; }
+            .sticker-item-btn img, .sticker-item-btn video, .sticker-lottie-box { width: 56px; height: 56px; }
+        }
         .sticker-picker-panel.drag-over { outline: 2px dashed #2563eb; outline-offset: -4px; background: #eff6ff; }
         .dark-mode .sticker-picker-panel.drag-over { background: #1e293b; }
         .sticker-kind-tag {
@@ -560,18 +570,19 @@
             border: 1px solid #e2e8f0; color: #334155; pointer-events: none; line-height: 1.15;
         }
         .dark-mode .sticker-emoji-badge { background: rgba(17, 24, 39, 0.88); border-color: #4b5563; color: #e2e8f0; }
-        .sticker-item-label { font-size: 0.62rem; font-weight: 600; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+        .sticker-item-label { font-size: 0.64rem; font-weight: 600; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
         .dark-mode .sticker-item-btn { background: #1f2937; border-color: #374151; }
         .dark-mode .sticker-item-label { color: #9ca3af; }
         .emoji-sticker-suggest-bar {
             display: flex; flex-direction: column; gap: 6px; padding: 8px 10px 10px;
+            width: 100%; max-width: 100%; min-width: 0; overflow-x: hidden;
             background: rgba(248, 250, 252, 0.99); border-top: 1px solid #e2e8f0;
             box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.1);
-            z-index: 21; max-height: 210px;
+            z-index: 21; max-height: min(36dvh, 225px);
         }
         .dark-mode .emoji-sticker-suggest-bar { background: #111827; border-top-color: #374151; box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.4); }
         .suggest-header-row {
-            display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+            display: flex; align-items: center; gap: 6px; flex-shrink: 0; min-width: 0;
         }
         .suggest-emoji-badge {
             font-size: 0.72rem; font-weight: 700; color: #475569; background: #e2e8f0;
@@ -579,23 +590,28 @@
         }
         .dark-mode .suggest-emoji-badge { background: #1f2937; color: #cbd5e1; }
         .suggest-hint-text {
-            font-size: 0.68rem; font-weight: 600; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            font-size: 0.68rem; font-weight: 600; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0;
         }
+        .suggest-browse-btn {
+            padding: 3px 8px; border-radius: 9999px; border: 1px solid #cbd5e1; background: #ffffff;
+            color: #2563eb; font-size: 0.68rem; font-weight: 700; cursor: pointer; flex-shrink: 0; font-family: inherit;
+        }
+        .dark-mode .suggest-browse-btn { background: #1f2937; border-color: #4b5563; color: #60a5fa; }
         .suggest-grid {
-            display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px;
-            overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 2px;
-        }
-        @media (max-width: 480px) {
-            .suggest-grid { grid-template-columns: repeat(4, 1fr); }
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px;
+            width: 100%; box-sizing: border-box;
+            overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 2px;
         }
         .suggest-sticker-btn {
-            background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 5px;
-            cursor: pointer; display: flex; align-items: center; justify-content: center;
-            transition: transform 0.12s ease, border-color 0.12s ease;
+            background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 6px;
+            width: 100%; min-width: 0; box-sizing: border-box; overflow: hidden;
+            cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+            transition: transform 0.12s ease, border-color 0.12s ease; touch-action: manipulation;
+            -webkit-user-select: none; user-select: none;
         }
-        .suggest-sticker-btn:hover { transform: scale(1.06); border-color: #60a5fa; }
+        .suggest-sticker-btn:hover { transform: scale(1.04); border-color: #60a5fa; }
         .suggest-sticker-btn:active { transform: scale(0.94); }
-        .suggest-sticker-btn img, .suggest-sticker-btn video, .suggest-sticker-btn .suggest-tgs-box { width: 54px; height: 54px; object-fit: contain; pointer-events: none; display: block; }
+        .suggest-sticker-btn img, .suggest-sticker-btn video, .suggest-sticker-btn .suggest-tgs-box { width: 58px; height: 58px; max-width: 100%; object-fit: contain; pointer-events: none; display: block; }
         .dark-mode .suggest-sticker-btn { background: #1f2937; border-color: #374151; }
         .suggest-close-btn {
             margin-left: auto; background: transparent; border: none; color: #94a3b8;
@@ -3139,6 +3155,7 @@
             setupPresenceEngine();
             setupReactionsEngine();
             setupIncognitoEngine();
+            rebuildMergedStickerPacks();
             loadBrowserZipPacks().then(() => consumePwaSharedAndLaunchedPacks());
             setupSyncedStickerPacksEngine();
             setupPinnedMessageEngine();
@@ -3967,6 +3984,7 @@
                     });
                     DOM.messagesArea.insertBefore(frag, DOM.liveTypingBubble);
                     scrollToBottom(false);
+                    recordRecentChatStickersFromMessages(keys.map(k => data[k]));
                     enforceChatStickerLimit(MAX_CHAT_STICKER_MESSAGES).catch(() => {});
                 } else {
                     hasMoreMessages = false;
@@ -4005,6 +4023,9 @@
                 const el = createMessageElement(key, msg);
                 if (el) {
                     DOM.messagesArea.insertBefore(el, DOM.liveTypingBubble);
+                    if (msg && (msg.type || '').toLowerCase() === 'sticker') {
+                        recordRecentChatStickersFromMessages([msg]);
+                    }
                     if (wasNearBottom || (msg && msg.sender === currentUser)) {
                         scrollToBottom(true);
                     } else {
@@ -4278,22 +4299,42 @@
             const div = document.createElement('div'); div.id = 'msg-' + key; div.className = `msg ${isMe ? 'me' : 'other'}${isStickerMsg ? ' sticker-msg' : ''}`;
             if (isMe && currentActiveBubbleColor && !isStickerMsg) div.style.background = currentActiveBubbleColor;
 
-            let startX = 0, isDragging = false, stkSwipeTriggered = false;
-            div.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; isDragging = true; stkSwipeTriggered = false; }, { passive: true });
+            let startX = 0, startY = 0, isDragging = false, hasSwiped = false, touchMoved = false, stkSwipeTriggered = false;
+            div.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+                isDragging = true;
+                hasSwiped = false;
+                touchMoved = false;
+                stkSwipeTriggered = false;
+            }, { passive: true });
             div.addEventListener('touchmove', (e) => {
-                if (!isDragging) return;
-                let diff = e.touches[0].clientX - startX;
-                if (diff > 0 && diff < 80) wrap.style.transform = `translateX(${diff}px)`;
+                if (!isDragging || e.touches.length !== 1) return;
+                const diffX = e.touches[0].clientX - startX;
+                const diffY = e.touches[0].clientY - startY;
+                if (Math.abs(diffX) > 18 || Math.abs(diffY) > 18) touchMoved = true;
+                if (diffX > 12 && Math.abs(diffX) > Math.abs(diffY) * 1.25 && diffX < 80) {
+                    hasSwiped = true;
+                    wrap.style.transform = `translateX(${diffX}px)`;
+                }
             }, { passive: true });
             div.addEventListener('touchend', (e) => {
-                if (!isDragging) return; isDragging = false;
-                wrap.style.transform = 'translateX(0px)';
-                if (e.changedTouches[0].clientX - startX > 45) {
+                if (!isDragging) return;
+                isDragging = false;
+                if (hasSwiped) wrap.style.transform = '';
+                const endX = e.changedTouches[0].clientX;
+                const endY = e.changedTouches[0].clientY;
+                if (hasSwiped && endX - startX > 45 && Math.abs(endY - startY) < 45) {
                     stkSwipeTriggered = true;
                     setReplyingTo(key, allMessagesCache.get(key) || msg);
                     setTimeout(() => { stkSwipeTriggered = false; }, 350);
                 }
-            });
+            }, { passive: true });
+            div.addEventListener('touchcancel', () => {
+                isDragging = false;
+                if (hasSwiped) wrap.style.transform = '';
+            }, { passive: true });
 
             if (!isMe && msg.sender && (currentUser === 'user3' || msg.sender !== otherUser)) {
                 const senderBadge = document.createElement('span');
@@ -4326,6 +4367,7 @@
             const p = document.createElement('div'); p.id = 'text-content-' + key;
             if (isStickerMsg) {
                 const isExpired = !!(msg.isTempSticker && msg.expiresAt && Date.now() > Number(msg.expiresAt));
+                const resolvedStkUrl = remoteBlobUrlCache.get(msg.text) || msg.text;
                 if (isExpired || !msg.text) {
                     const expPill = document.createElement('div');
                     expPill.className = 'sticker-expired-pill';
@@ -4333,11 +4375,12 @@
                     p.appendChild(expPill);
                 } else if (msg.stickerKind === 'video' || /\.(webm|mp4)(\?|$)/i.test(msg.text)) {
                     const stkVid = document.createElement('video');
-                    stkVid.src = msg.text;
+                    stkVid.src = resolvedStkUrl;
                     stkVid.autoplay = true;
                     stkVid.loop = true;
                     stkVid.muted = true;
                     stkVid.playsInline = true;
+                    stkVid.preload = 'auto';
                     stkVid.className = 'sticker-msg-img';
                     stkVid.onerror = () => {
                         p.innerHTML = '';
@@ -4360,11 +4403,16 @@
                     });
                 } else {
                     const stkImg = document.createElement('img');
-                    stkImg.src = msg.text;
+                    stkImg.src = resolvedStkUrl;
                     stkImg.alt = msg.stickerLabel || 'Sticker';
                     stkImg.className = 'sticker-msg-img';
-                    stkImg.loading = 'lazy';
+                    stkImg.loading = 'eager';
+                    stkImg.decoding = 'async';
                     stkImg.onerror = () => {
+                        if (stkImg.src !== msg.text) {
+                            stkImg.src = msg.text;
+                            return;
+                        }
                         p.innerHTML = '';
                         const expPill = document.createElement('div');
                         expPill.className = 'sticker-expired-pill';
@@ -4442,15 +4490,24 @@
             if (isStickerMsg) {
                 let stkHoldTimer = null;
                 let stkHoldTriggered = false;
-                div.addEventListener('pointerdown', (e) => {
+                const startStkHold = (e) => {
                     stkHoldTriggered = false;
-                    if (e.target && e.target.closest('.msg-footer')) return;
+                    if (e.target && (e.target.closest('.msg-footer') || e.target.closest('.reaction-container'))) return;
+                    if (stkHoldTimer) clearTimeout(stkHoldTimer);
                     stkHoldTimer = setTimeout(() => {
                         stkHoldTriggered = true;
-                        toggleActionMenu(key, allMessagesCache.get(key) || msg, div, isMe);
-                    }, 420);
-                });
+                        if (navigator.vibrate) try { navigator.vibrate(15); } catch (err) { }
+                        toggleActionMenu(key, allMessagesCache.get(key) || msg, div, isMe, true);
+                    }, 360);
+                };
                 const clearStkHold = () => { if (stkHoldTimer) { clearTimeout(stkHoldTimer); stkHoldTimer = null; } };
+                div.addEventListener('touchstart', startStkHold, { passive: true });
+                div.addEventListener('touchmove', clearStkHold, { passive: true });
+                div.addEventListener('touchend', clearStkHold, { passive: true });
+                div.addEventListener('touchcancel', clearStkHold, { passive: true });
+                div.addEventListener('pointerdown', (e) => {
+                    if (e.pointerType === 'mouse' && e.button === 0) startStkHold(e);
+                });
                 div.addEventListener('pointerup', clearStkHold);
                 div.addEventListener('pointercancel', clearStkHold);
                 div.addEventListener('pointerleave', clearStkHold);
@@ -4458,12 +4515,13 @@
                     e.preventDefault();
                     e.stopPropagation();
                     clearStkHold();
-                    toggleActionMenu(key, allMessagesCache.get(key) || msg, div, isMe);
+                    toggleActionMenu(key, allMessagesCache.get(key) || msg, div, isMe, true);
                 });
                 div.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    if (stkSwipeTriggered) {
+                    if (stkSwipeTriggered || touchMoved) {
                         stkSwipeTriggered = false;
+                        touchMoved = false;
                         return;
                     }
                     if (stkHoldTriggered) {
@@ -4471,13 +4529,48 @@
                         return;
                     }
                     if (e.target && e.target.closest('.msg-footer')) {
-                        toggleActionMenu(key, allMessagesCache.get(key) || msg, div, isMe);
+                        toggleActionMenu(key, allMessagesCache.get(key) || msg, div, isMe, false);
                         return;
                     }
                     openAllStickersPicker();
                 });
             } else {
-                div.addEventListener('click', (e) => { e.stopPropagation(); toggleActionMenu(key, allMessagesCache.get(key) || msg, div, isMe); });
+                let msgHoldTimer = null;
+                let msgHoldTriggered = false;
+                const clearMsgHold = () => { if (msgHoldTimer) { clearTimeout(msgHoldTimer); msgHoldTimer = null; } };
+                div.addEventListener('touchstart', (e) => {
+                    msgHoldTriggered = false;
+                    if (e.target && (e.target.closest('a') || e.target.closest('video') || e.target.closest('audio') || e.target.closest('.reaction-container'))) return;
+                    clearMsgHold();
+                    msgHoldTimer = setTimeout(() => {
+                        msgHoldTriggered = true;
+                        if (navigator.vibrate) try { navigator.vibrate(15); } catch (err) { }
+                        toggleActionMenu(key, allMessagesCache.get(key) || msg, div, isMe, true);
+                    }, 360);
+                }, { passive: true });
+                div.addEventListener('touchmove', clearMsgHold, { passive: true });
+                div.addEventListener('touchend', clearMsgHold, { passive: true });
+                div.addEventListener('touchcancel', clearMsgHold, { passive: true });
+                div.addEventListener('contextmenu', (e) => {
+                    if (e.target && e.target.closest('a')) return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    clearMsgHold();
+                    toggleActionMenu(key, allMessagesCache.get(key) || msg, div, isMe, true);
+                });
+                div.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (stkSwipeTriggered || touchMoved) {
+                        stkSwipeTriggered = false;
+                        touchMoved = false;
+                        return;
+                    }
+                    if (msgHoldTriggered) {
+                        msgHoldTriggered = false;
+                        return;
+                    }
+                    toggleActionMenu(key, allMessagesCache.get(key) || msg, div, isMe, false);
+                });
             }
             return wrap;
         }
@@ -4490,54 +4583,141 @@
             }, 50);
         }
 
-        function toggleActionMenu(msgKey, msgData, msgDiv, isMe) {
-            document.querySelectorAll('.action-menu').forEach(m => m.remove());
+        function closeAllActionMenus() {
+            document.querySelectorAll('.action-menu, .action-menu-backdrop').forEach(m => m.remove());
+        }
+
+        function mountActionMenuOverlay(menu, anchorDiv, isMe, openedFromHold = false) {
+            closeAllActionMenus();
+            const host = DOM.chatScreen || document.body;
+            const hostRect = host.getBoundingClientRect();
+            const anchorRect = anchorDiv.getBoundingClientRect();
+
+            const backdrop = document.createElement('div');
+            backdrop.className = 'action-menu-backdrop';
+            let backdropArmed = false;
+            backdrop.addEventListener('pointerdown', (e) => {
+                e.stopPropagation();
+                backdropArmed = true;
+            });
+            backdrop.addEventListener('touchstart', (e) => {
+                e.stopPropagation();
+                backdropArmed = true;
+            }, { passive: true });
+            backdrop.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (!backdropArmed) return;
+                backdropArmed = false;
+                closeAllActionMenus();
+            });
+            backdrop.addEventListener('touchend', (e) => {
+                if (!backdropArmed) return;
+                backdropArmed = false;
+                e.preventDefault();
+                e.stopPropagation();
+                closeAllActionMenus();
+            }, { passive: false });
+
+            ['touchstart', 'touchmove', 'touchend', 'pointerdown', 'click'].forEach((evt) => {
+                menu.addEventListener(evt, (e) => e.stopPropagation(), evt.startsWith('touch') ? { passive: true } : false);
+            });
+
+            menu.style.visibility = 'hidden';
+            menu.style.left = '10px';
+            menu.style.top = '10px';
+            host.appendChild(backdrop);
+            host.appendChild(menu);
+
+            const menuW = menu.offsetWidth || 256;
+            const menuH = menu.offsetHeight || 160;
+            const headerH = DOM.chatHeader ? DOM.chatHeader.getBoundingClientRect().height : 56;
+            const minTop = headerH + 6;
+            const maxTop = Math.max(minTop, hostRect.height - menuH - 12);
+
+            let topPos = (anchorRect.top - hostRect.top) - menuH - 8;
+            if (topPos < minTop) {
+                topPos = (anchorRect.bottom - hostRect.top) + 8;
+            }
+            topPos = Math.max(minTop, Math.min(maxTop, topPos));
+
+            let leftPos = isMe
+                ? (anchorRect.right - hostRect.left) - menuW
+                : (anchorRect.left - hostRect.left);
+            leftPos = Math.max(10, Math.min(hostRect.width - menuW - 10, leftPos));
+
+            menu.style.top = `${Math.round(topPos)}px`;
+            menu.style.left = `${Math.round(leftPos)}px`;
+            menu.style.visibility = 'visible';
+        }
+
+        function toggleActionMenu(msgKey, msgData, msgDiv, isMe, openedFromHold = false) {
             const liveMsg = allMessagesCache.get(msgKey) || msgData;
             const activeRxn = reactionsMap[msgKey] || liveMsg.reaction || null;
-            const menu = document.createElement('div'); menu.className = 'action-menu';
-            const rect = msgDiv.getBoundingClientRect();
-            if (rect.top < 250) {
-                menu.classList.add('open-downward');
-            }
-            const grid = document.createElement('div'); grid.className = 'emoji-grid';
+            const menu = document.createElement('div');
+            menu.className = 'action-menu';
+
+            const grid = document.createElement('div');
+            grid.className = 'emoji-grid';
             ['❤️', '👍', '😂', '🔥', '😢', '😍', '👏', '🙏', '🎉', '😡', '🤔', '😎'].forEach(em => {
-                const sp = document.createElement('span'); sp.textContent = em;
-                if (activeRxn === em) sp.classList.add('active-rxn');
-                sp.onclick = async (e) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'emoji-rxn-btn' + (activeRxn === em ? ' active-rxn' : '');
+                btn.textContent = em;
+                btn.addEventListener('click', async (e) => {
+                    e.preventDefault();
                     e.stopPropagation();
                     const currentRxn = reactionsMap[msgKey] || (allMessagesCache.get(msgKey) || liveMsg).reaction || null;
                     const nextRxn = currentRxn === em ? null : em;
-                    menu.remove();
+                    closeAllActionMenus();
                     await setMessageReaction(msgKey, nextRxn);
-                };
-                grid.appendChild(sp);
+                });
+                grid.appendChild(btn);
             });
             menu.appendChild(grid);
 
             if ((liveMsg.type || '').toLowerCase() === 'sticker') {
-                const allStkBtn = document.createElement('button'); allStkBtn.className = 'menu-btn';
+                if (liveMsg.text && !(liveMsg.isTempSticker && liveMsg.expiresAt && Date.now() > Number(liveMsg.expiresAt))) {
+                    const saveStkBtn = document.createElement('button'); saveStkBtn.type = 'button'; saveStkBtn.className = 'menu-btn';
+                    saveStkBtn.innerHTML = "⭐ Save Sticker";
+                    saveStkBtn.onclick = (e) => { e.stopPropagation(); closeAllActionMenus(); saveStickerToMyPack(liveMsg); };
+                    menu.appendChild(saveStkBtn);
+                }
+                const allStkBtn = document.createElement('button'); allStkBtn.type = 'button'; allStkBtn.className = 'menu-btn';
                 allStkBtn.innerHTML = "🌟 All Stickers";
-                allStkBtn.onclick = (e) => { e.stopPropagation(); menu.remove(); openAllStickersPicker(); };
+                allStkBtn.onclick = (e) => { e.stopPropagation(); closeAllActionMenus(); openAllStickersPicker(); };
                 menu.appendChild(allStkBtn);
             }
 
+            if ((liveMsg.type || 'text') === 'text' && liveMsg.text) {
+                const copyBtn = document.createElement('button'); copyBtn.type = 'button'; copyBtn.className = 'menu-btn';
+                copyBtn.innerHTML = "📋 Copy Text";
+                copyBtn.onclick = async (e) => {
+                    e.stopPropagation();
+                    closeAllActionMenus();
+                    try {
+                        await navigator.clipboard.writeText(liveMsg.text);
+                        showToast("📋 Copied!");
+                    } catch (err) { }
+                };
+                menu.appendChild(copyBtn);
+            }
+
             const isCurrentlyPinned = isMessagePinned(msgKey);
-            const pinBtn = document.createElement('button'); pinBtn.className = 'menu-btn';
+            const pinBtn = document.createElement('button'); pinBtn.type = 'button'; pinBtn.className = 'menu-btn';
             pinBtn.innerHTML = isCurrentlyPinned ? "📌 Unpin Message" : "📌 Pin Message";
-            pinBtn.onclick = (e) => { e.stopPropagation(); togglePinMessage(msgKey, liveMsg); menu.remove(); };
+            pinBtn.onclick = (e) => { e.stopPropagation(); closeAllActionMenus(); togglePinMessage(msgKey, liveMsg); };
             menu.appendChild(pinBtn);
 
             if (isMe && liveMsg.type === 'text') {
-                const eBtn = document.createElement('button'); eBtn.className = 'menu-btn'; eBtn.innerHTML = "✏️ Edit Message";
-                eBtn.onclick = (e) => { e.stopPropagation(); setEditingMsg(msgKey, liveMsg.text); menu.remove(); };
+                const eBtn = document.createElement('button'); eBtn.type = 'button'; eBtn.className = 'menu-btn'; eBtn.innerHTML = "✏️ Edit Message";
+                eBtn.onclick = (e) => { e.stopPropagation(); closeAllActionMenus(); setEditingMsg(msgKey, liveMsg.text); };
                 menu.appendChild(eBtn);
             }
-            const rBtn = document.createElement('button'); rBtn.className = 'menu-btn'; rBtn.innerHTML = "↩ Reply";
-            rBtn.onclick = (e) => { e.stopPropagation(); setReplyingTo(msgKey, liveMsg); menu.remove(); };
+            const rBtn = document.createElement('button'); rBtn.type = 'button'; rBtn.className = 'menu-btn'; rBtn.innerHTML = "↩ Reply";
+            rBtn.onclick = (e) => { e.stopPropagation(); closeAllActionMenus(); setReplyingTo(msgKey, liveMsg); };
             menu.appendChild(rBtn);
 
-            msgDiv.appendChild(menu);
-            document.addEventListener('click', () => menu.remove(), { once: true });
+            mountActionMenuOverlay(menu, msgDiv, isMe, openedFromHold);
         }
 
         function setReplyingTo(msgKey, msg) {
@@ -4721,22 +4901,42 @@
                 div.style.background = 'linear-gradient(135deg, #4338ca, #6d28d9)';
             }
 
-            let startX = 0, isDragging = false, stkSwipeTriggered = false;
-            div.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; isDragging = true; stkSwipeTriggered = false; }, { passive: true });
+            let startX = 0, startY = 0, isDragging = false, hasSwiped = false, touchMoved = false, stkSwipeTriggered = false;
+            div.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+                isDragging = true;
+                hasSwiped = false;
+                touchMoved = false;
+                stkSwipeTriggered = false;
+            }, { passive: true });
             div.addEventListener('touchmove', (e) => {
-                if (!isDragging) return;
-                const diff = e.touches[0].clientX - startX;
-                if (diff > 0 && diff < 80) wrap.style.transform = `translateX(${diff}px)`;
+                if (!isDragging || e.touches.length !== 1) return;
+                const diffX = e.touches[0].clientX - startX;
+                const diffY = e.touches[0].clientY - startY;
+                if (Math.abs(diffX) > 18 || Math.abs(diffY) > 18) touchMoved = true;
+                if (diffX > 12 && Math.abs(diffX) > Math.abs(diffY) * 1.25 && diffX < 80) {
+                    hasSwiped = true;
+                    wrap.style.transform = `translateX(${diffX}px)`;
+                }
             }, { passive: true });
             div.addEventListener('touchend', (e) => {
-                if (!isDragging) return; isDragging = false;
-                wrap.style.transform = 'translateX(0px)';
-                if (e.changedTouches[0].clientX - startX > 45) {
+                if (!isDragging) return;
+                isDragging = false;
+                if (hasSwiped) wrap.style.transform = '';
+                const endX = e.changedTouches[0].clientX;
+                const endY = e.changedTouches[0].clientY;
+                if (hasSwiped && endX - startX > 45 && Math.abs(endY - startY) < 45) {
                     stkSwipeTriggered = true;
                     setReplyingTo(localKey, incognitoMessagesMap.get(localKey) || msg);
                     setTimeout(() => { stkSwipeTriggered = false; }, 350);
                 }
-            });
+            }, { passive: true });
+            div.addEventListener('touchcancel', () => {
+                isDragging = false;
+                if (hasSwiped) wrap.style.transform = '';
+            }, { passive: true });
 
             if (msg.replyTo) {
                 const rBox = document.createElement('div');
@@ -4756,9 +4956,10 @@
             p.id = 'text-content-' + localKey;
             const media = isStickerMsg ? null : getMediaInfo(msg);
             if (isStickerMsg) {
+                const resolvedIncUrl = remoteBlobUrlCache.get(msg.text) || msg.text;
                 if (msg.stickerKind === 'video' || /\.(webm|mp4)(\?|$)/i.test(msg.text || '')) {
                     const stkVid = document.createElement('video');
-                    stkVid.src = msg.text; stkVid.autoplay = true; stkVid.loop = true; stkVid.muted = true; stkVid.playsInline = true;
+                    stkVid.src = resolvedIncUrl; stkVid.autoplay = true; stkVid.loop = true; stkVid.muted = true; stkVid.playsInline = true; stkVid.preload = 'auto';
                     stkVid.className = 'sticker-msg-img';
                     p.appendChild(stkVid);
                 } else if (msg.stickerKind === 'tgs' || /\.tgs(\?|$)/i.test(msg.text || '')) {
@@ -4768,8 +4969,9 @@
                     renderRemoteTgsIntoContainer(msg.text, lottieHost).catch(() => { lottieHost.textContent = '✨'; });
                 } else {
                     const stkImg = document.createElement('img');
-                    stkImg.src = msg.text; stkImg.alt = msg.stickerLabel || 'Sticker';
-                    stkImg.className = 'sticker-msg-img'; stkImg.loading = 'lazy';
+                    stkImg.src = resolvedIncUrl; stkImg.alt = msg.stickerLabel || 'Sticker';
+                    stkImg.className = 'sticker-msg-img'; stkImg.loading = 'eager'; stkImg.decoding = 'async';
+                    stkImg.onerror = () => { if (stkImg.src !== msg.text) stkImg.src = msg.text; };
                     p.appendChild(stkImg);
                 }
             } else if (media) {
@@ -4811,45 +5013,86 @@
 
             wrap.appendChild(div);
 
-            const openIncognitoMenu = () => {
-                document.querySelectorAll('.action-menu').forEach(m => m.remove());
+            const openIncognitoMenu = (openedFromHold = false) => {
                 const live = incognitoMessagesMap.get(localKey) || msg;
                 const menu = document.createElement('div');
                 menu.className = 'action-menu';
-                if (div.getBoundingClientRect().top < 250) menu.classList.add('open-downward');
                 const grid = document.createElement('div');
                 grid.className = 'emoji-grid';
                 ['❤️', '👍', '😂', '🔥', '😢', '😍', '👏', '🙏', '🎉', '😡', '🤔', '😎'].forEach((em) => {
-                    const sp = document.createElement('span');
-                    sp.textContent = em;
-                    if (live.reaction === em) sp.classList.add('active-rxn');
-                    sp.onclick = async (e) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'emoji-rxn-btn' + (live.reaction === em ? ' active-rxn' : '');
+                    btn.textContent = em;
+                    btn.addEventListener('click', async (e) => {
+                        e.preventDefault();
                         e.stopPropagation();
                         const nextRxn = live.reaction === em ? null : em;
-                        menu.remove();
+                        closeAllActionMenus();
                         await setIncognitoReaction(localKey, nextRxn);
-                    };
-                    grid.appendChild(sp);
+                    });
+                    grid.appendChild(btn);
                 });
                 menu.appendChild(grid);
                 const rBtn = document.createElement('button');
+                rBtn.type = 'button';
                 rBtn.className = 'menu-btn';
                 rBtn.innerHTML = '↩ Reply';
-                rBtn.onclick = (e) => { e.stopPropagation(); setReplyingTo(localKey, live); menu.remove(); };
+                rBtn.onclick = (e) => { e.stopPropagation(); closeAllActionMenus(); setReplyingTo(localKey, live); };
                 menu.appendChild(rBtn);
-                div.appendChild(menu);
-                document.addEventListener('click', () => menu.remove(), { once: true });
+                mountActionMenuOverlay(menu, div, isMe, openedFromHold);
             };
 
             if (isStickerMsg) {
+                let incHoldTimer = null;
+                let incHoldTriggered = false;
+                const startIncHold = (e) => {
+                    incHoldTriggered = false;
+                    if (e.target && (e.target.closest('.msg-footer') || e.target.closest('.reaction-container'))) return;
+                    if (incHoldTimer) clearTimeout(incHoldTimer);
+                    incHoldTimer = setTimeout(() => {
+                        incHoldTriggered = true;
+                        openIncognitoMenu(true);
+                    }, 360);
+                };
+                const clearIncHold = () => { if (incHoldTimer) { clearTimeout(incHoldTimer); incHoldTimer = null; } };
+                div.addEventListener('touchstart', startIncHold, { passive: true });
+                div.addEventListener('touchmove', clearIncHold, { passive: true });
+                div.addEventListener('touchend', clearIncHold, { passive: true });
+                div.addEventListener('contextmenu', (e) => { e.preventDefault(); e.stopPropagation(); clearIncHold(); openIncognitoMenu(true); });
                 div.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    if (stkSwipeTriggered) { stkSwipeTriggered = false; return; }
-                    if (e.target && e.target.closest('.msg-footer')) { openIncognitoMenu(); return; }
+                    if (stkSwipeTriggered || touchMoved) { stkSwipeTriggered = false; touchMoved = false; return; }
+                    if (incHoldTriggered) { incHoldTriggered = false; return; }
+                    if (e.target && e.target.closest('.msg-footer')) { openIncognitoMenu(false); return; }
                     openAllStickersPicker();
                 });
             } else {
-                div.addEventListener('click', (e) => { e.stopPropagation(); openIncognitoMenu(); });
+                let incMsgHoldTimer = null;
+                let incMsgHoldTriggered = false;
+                const clearIncMsgHold = () => { if (incMsgHoldTimer) { clearTimeout(incMsgHoldTimer); incMsgHoldTimer = null; } };
+                div.addEventListener('touchstart', (e) => {
+                    incMsgHoldTriggered = false;
+                    if (e.target && (e.target.closest('a') || e.target.closest('video') || e.target.closest('audio') || e.target.closest('.reaction-container'))) return;
+                    clearIncMsgHold();
+                    incMsgHoldTimer = setTimeout(() => {
+                        incMsgHoldTriggered = true;
+                        if (navigator.vibrate) try { navigator.vibrate(15); } catch (err) { }
+                        openIncognitoMenu(true);
+                    }, 360);
+                }, { passive: true });
+                div.addEventListener('touchmove', clearIncMsgHold, { passive: true });
+                div.addEventListener('touchend', clearIncMsgHold, { passive: true });
+                div.addEventListener('touchcancel', clearIncMsgHold, { passive: true });
+                div.addEventListener('contextmenu', (e) => {
+                    e.preventDefault(); e.stopPropagation(); clearIncMsgHold(); openIncognitoMenu(true);
+                });
+                div.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (stkSwipeTriggered || touchMoved) { stkSwipeTriggered = false; touchMoved = false; return; }
+                    if (incMsgHoldTriggered) { incMsgHoldTriggered = false; return; }
+                    openIncognitoMenu(false);
+                });
             }
             return wrap;
         }
@@ -5070,6 +5313,9 @@
         const ZIP_DB_NAME = 'messenger_temp_zip_packs_v1';
         const ZIP_STORE_NAME = 'packs';
         const SYNCED_PACKS_DB_PATH = 'chats/settings/syncedStickerPacks';
+        const SYNCED_PACKS_LOCAL_CACHE_KEY = 'cached_synced_sticker_packs_v1';
+        const RECENT_CHAT_STICKERS_CACHE_KEY = 'cached_recent_chat_stickers_v1';
+        const STICKER_ASSETS_CACHE_NAME = 'sticker-assets-cache-v1';
         const PWA_SHARE_CACHE_NAME = 'pwa-shared-pack-v1';
         const TEMP_STICKER_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours temporary lifetime
         const TEMP_STICKER_MAX_FILES = 40; // Keep max 40 sent/received temp stickers in storage
@@ -5079,6 +5325,15 @@
 
         let localIdbPacks = [];
         let syncedStickerPacksMap = {};
+        try {
+            const cachedRemote = JSON.parse(localStorage.getItem(SYNCED_PACKS_LOCAL_CACHE_KEY) || '{}');
+            if (cachedRemote && typeof cachedRemote === 'object') syncedStickerPacksMap = cachedRemote;
+        } catch (e) { syncedStickerPacksMap = {}; }
+        let savedRecentChatStickers = [];
+        try {
+            const cachedRecent = JSON.parse(localStorage.getItem(RECENT_CHAT_STICKERS_CACHE_KEY) || '[]');
+            if (Array.isArray(cachedRecent)) savedRecentChatStickers = cachedRecent.filter((x) => x && x.url && (!x.expiresAt || Date.now() <= Number(x.expiresAt)));
+        } catch (e) { savedRecentChatStickers = []; }
         let hasLoadedRemotePacks = false;
         let browserZipPacks = []; // Merged view of local IDB cache + Firebase synced packs
         let activeStickerTab = 'add_zip';
@@ -5087,7 +5342,11 @@
         let pendingLaunchFiles = [];
         let pwaShareConsumed = false;
         const blobUrlCache = new Map();
+        const remoteBlobUrlCache = new Map();
         const tgsJsonCache = new Map();
+        const preloadedImageUrls = new Set();
+        let preloadInFlight = false;
+        let preloadQueued = false;
         let gridLottieObserver = null;
         let activeGridLottieAnims = [];
 
@@ -5163,6 +5422,9 @@
                 const localUrl = getCachedBlobUrl(item);
                 if (localUrl) return localUrl;
             }
+            if (item.url && remoteBlobUrlCache.has(item.url)) {
+                return remoteBlobUrlCache.get(item.url);
+            }
             return item.url || '';
         }
 
@@ -5212,32 +5474,65 @@
                 lottie.loadAnimation({ container, renderer: 'svg', loop: true, autoplay: true, animationData: data });
                 return;
             }
-            const res = await fetch(url);
-            if (!res.ok) throw new Error('Expired');
-            const blob = await res.blob();
+            let blob = null;
+            if (typeof caches !== 'undefined') {
+                try {
+                    const cache = await caches.open(STICKER_ASSETS_CACHE_NAME);
+                    const cachedRes = await cache.match(url);
+                    if (cachedRes && cachedRes.ok) blob = await cachedRes.blob();
+                } catch (e) { }
+            }
+            if (!blob) {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('Expired');
+                if (typeof caches !== 'undefined') {
+                    try {
+                        const cache = await caches.open(STICKER_ASSETS_CACHE_NAME);
+                        cache.put(url, res.clone()).catch(() => {});
+                    } catch (e) { }
+                }
+                blob = await res.blob();
+            }
             const data = await decodeTgsJsonFromBlob(blob, url);
             lottie.loadAnimation({ container, renderer: 'svg', loop: true, autoplay: true, animationData: data });
         }
 
         function mountGridTgsPreview(container, item, immediate = false) {
             if (!container || !item || (!item.blob && !item.url)) return;
+            const isPredecoded = Boolean(tgsJsonCache.has(item.id) || (item.url && tgsJsonCache.has(item.url)));
             const loadAndPlay = async () => {
                 if (container.dataset.mounted === '1') return;
                 container.dataset.mounted = '1';
                 try {
                     const lottie = await getLottie();
                     let data = null;
-                    if (item.blob) {
+                    if (tgsJsonCache.has(item.id)) {
+                        data = tgsJsonCache.get(item.id);
+                    } else if (item.url && tgsJsonCache.has(item.url)) {
+                        data = tgsJsonCache.get(item.url);
+                    } else if (item.blob) {
                         data = await decodeTgsJsonFromBlob(item.blob, item.id);
                     } else if (item.url) {
-                        if (tgsJsonCache.has(item.url)) {
-                            data = tgsJsonCache.get(item.url);
-                        } else {
+                        let blob = null;
+                        if (typeof caches !== 'undefined') {
+                            try {
+                                const cache = await caches.open(STICKER_ASSETS_CACHE_NAME);
+                                const cachedRes = await cache.match(item.url);
+                                if (cachedRes && cachedRes.ok) blob = await cachedRes.blob();
+                            } catch (e) { }
+                        }
+                        if (!blob) {
                             const res = await fetch(item.url);
                             if (!res.ok) throw new Error('Failed to load');
-                            const blob = await res.blob();
-                            data = await decodeTgsJsonFromBlob(blob, item.url);
+                            if (typeof caches !== 'undefined') {
+                                try {
+                                    const cache = await caches.open(STICKER_ASSETS_CACHE_NAME);
+                                    cache.put(item.url, res.clone()).catch(() => {});
+                                } catch (e) { }
+                            }
+                            blob = await res.blob();
                         }
+                        data = await decodeTgsJsonFromBlob(blob, item.url);
                     }
                     if (!data) throw new Error('No animation data');
                     const anim = lottie.loadAnimation({
@@ -5252,7 +5547,7 @@
                     container.textContent = '✨';
                 }
             };
-            if (!immediate && typeof IntersectionObserver !== 'undefined') {
+            if (!immediate && !isPredecoded && typeof IntersectionObserver !== 'undefined') {
                 if (!gridLottieObserver) {
                     gridLottieObserver = new IntersectionObserver((entries) => {
                         entries.forEach((entry) => {
@@ -5260,7 +5555,7 @@
                                 entry.target._onVisible();
                             }
                         });
-                    }, { root: DOM.stickerGrid, rootMargin: '60px' });
+                    }, { root: DOM.stickerGrid, rootMargin: '220px' });
                 }
                 container._onVisible = loadAndPlay;
                 gridLottieObserver.observe(container);
@@ -5269,36 +5564,206 @@
             }
         }
 
-        const QUICK_TAG_EMOJIS = ['❤️', '😍', '😘', '🥰', '😂', '🤣', '😭', '😢', '🥺', '😡', '🤗', '😴', '🥳', '👍', '🙏', '🔥', '😎', '💔', '👋', '👌', '🤔', '😜', '✨', '💯'];
+        async function preloadSingleStickerItem(item, assetCache) {
+            if (!item) return;
+            try {
+                if (item.isTgs) {
+                    if (item.blob && !tgsJsonCache.has(item.id)) {
+                        const data = await decodeTgsJsonFromBlob(item.blob, item.id);
+                        if (item.url && data) tgsJsonCache.set(item.url, data);
+                    } else if (item.url && !tgsJsonCache.has(item.url)) {
+                        let blob = null;
+                        if (assetCache) {
+                            const cachedRes = await assetCache.match(item.url);
+                            if (cachedRes && cachedRes.ok) blob = await cachedRes.blob();
+                        }
+                        if (!blob) {
+                            const res = await fetch(item.url);
+                            if (res.ok) {
+                                if (assetCache) assetCache.put(item.url, res.clone()).catch(() => {});
+                                blob = await res.blob();
+                            }
+                        }
+                        if (blob) {
+                            const data = await decodeTgsJsonFromBlob(blob, item.url);
+                            if (item.id && data) tgsJsonCache.set(item.id, data);
+                        }
+                    }
+                    return;
+                }
+
+                if (item.blob) {
+                    const localUrl = getCachedBlobUrl(item);
+                    if (localUrl && !item.isVideo && !preloadedImageUrls.has(localUrl)) {
+                        preloadedImageUrls.add(localUrl);
+                        const img = new Image();
+                        img.decoding = 'async';
+                        img.src = localUrl;
+                    }
+                    return;
+                }
+
+                if (item.url) {
+                    let displayUrl = remoteBlobUrlCache.get(item.url);
+                    if (!displayUrl) {
+                        let blob = null;
+                        if (assetCache) {
+                            const cachedRes = await assetCache.match(item.url);
+                            if (cachedRes && cachedRes.ok) blob = await cachedRes.blob();
+                        }
+                        if (!blob) {
+                            const res = await fetch(item.url);
+                            if (res.ok) {
+                                if (assetCache) assetCache.put(item.url, res.clone()).catch(() => {});
+                                blob = await res.blob();
+                            }
+                        }
+                        if (blob) {
+                            displayUrl = URL.createObjectURL(blob);
+                            remoteBlobUrlCache.set(item.url, displayUrl);
+                        } else {
+                            displayUrl = item.url;
+                        }
+                    }
+                    if (!item.isVideo && displayUrl && !preloadedImageUrls.has(displayUrl)) {
+                        preloadedImageUrls.add(displayUrl);
+                        const img = new Image();
+                        img.decoding = 'async';
+                        img.src = displayUrl;
+                    }
+                }
+            } catch (e) { }
+        }
+
+        async function preloadAllStickers() {
+            if (preloadInFlight) {
+                preloadQueued = true;
+                return;
+            }
+            preloadInFlight = true;
+            try {
+                const allItems = getAllAvailableStickersList();
+                if (allItems.length === 0) return;
+                if (allItems.some((it) => it.isTgs)) {
+                    getLottie().catch(() => {});
+                }
+                const assetCache = typeof caches !== 'undefined'
+                    ? await caches.open(STICKER_ASSETS_CACHE_NAME).catch(() => null)
+                    : null;
+
+                for (let i = 0; i < allItems.length; i += 6) {
+                    const batch = allItems.slice(i, i + 6);
+                    await Promise.all(batch.map((item) => preloadSingleStickerItem(item, assetCache)));
+                }
+            } finally {
+                preloadInFlight = false;
+                if (preloadQueued) {
+                    preloadQueued = false;
+                    preloadAllStickers();
+                }
+            }
+        }
+
+        const QUICK_TAG_EMOJIS = ['❤️', '😍', '😘', '🥰', '😂', '🤣', '😊', '😭', '😢', '🥺', '😡', '🤬', '😤', '🤗', '😴', '🥳', '👍', '🙏', '🔥', '😎', '💔', '👋', '🤔', '😱'];
         const EMOJI_SYNONYM_GROUPS = [
-            ['❤️', '💕', '💖', '💗', '💘', '💝', '😍', '🥰', '😘', '😻'],
-            ['😂', '🤣', '😄', '😁', '😆', '😹', '😜', '🤪'],
-            ['😭', '😢', '😿', '🥺', '😞', '😔', '💔'],
-            ['😡', '😠', '🤬', '😤', '💢'],
+            ['❤️', '🧡', '💛', '💚', '💙', '💜', '🖤', '🤍', '💕', '💖', '💗', '💘', '💝', '😍', '🥰', '😘', '😻', '💋', '🫶', '💓', '💞', '🌹'],
+            ['😂', '🤣', '😄', '😁', '😆', '😹', '😜', '🤪', '😝', '🤭', '🙃'],
+            ['😊', '🙂', '☺️', '😇', '😌', '😉', '😏'],
+            ['😭', '😢', '😿', '🥺', '😞', '😔', '💔', '😥', '😓', '😩', '😫', '🥹', '☹️', '🙁'],
+            ['😡', '😠', '🤬', '😤', '💢', '👿', '😾', '😒', '🙄'],
             ['🤗', '🫂', '🤝'],
-            ['👍', '👌', '💯', '✅', '🙌'],
-            ['🔥', '✨', '🥳', '🎉', '🎊', '💃'],
-            ['😴', '💤', '🥱', '🌙'],
-            ['👋', '🙋', '🫡'],
-            ['🤔', '🧐', '❓']
+            ['👍', '👌', '💯', '✅', '🙌', '👏', '🙏', '🫡'],
+            ['🔥', '✨', '🥳', '🎉', '🎊', '💃', '🕺', '😎', '🤩', '👑', '⚡', '🎂', '🎁', '🎈'],
+            ['😴', '💤', '🥱', '🌙', '😪'],
+            ['👋', '🙋'],
+            ['🤔', '🧐', '❓', '🤨'],
+            ['😱', '😨', '😰', '😲', '😮', '🤯', '😳', '🫣', '👀'],
+            ['😋', '🤤', '🍔', '🍕', '☕', '🍰', '🍫']
         ];
         const KEYWORD_EMOJI_RULES = [
-            { rx: /\b(love|heart|pyar|pyaar|ishq|dil)\b/i, emoji: '❤️' },
+            { rx: /\b(love|heart|pyar|pyaar|ishq|dil|jaan|baby|sweetheart)\b/i, emoji: '❤️' },
             { rx: /\b(kiss|muah|smooch|chumma)\b/i, emoji: '😘' },
-            { rx: /\b(cute|adorable|blush|shy|aww|sweet)\b/i, emoji: '🥰' },
-            { rx: /\b(hug|cuddle|snuggle|miss)\b/i, emoji: '🤗' },
-            { rx: /\b(laugh|lol|haha|hehe|funny|rofl|lmao)\b/i, emoji: '😂' },
-            { rx: /\b(happy|smile|joy|yay|cheer)\b/i, emoji: '😄' },
-            { rx: /\b(cry|crying|sad|tears|sob|hurt|broken)\b/i, emoji: '😭' },
-            { rx: /\b(sorry|please|beg|forgive|pout)\b/i, emoji: '🥺' },
-            { rx: /\b(angry|mad|rage|furious|grr|annoy)\b/i, emoji: '😡' },
-            { rx: /\b(sleep|sleepy|night|goodnight|gn|tired|nap)\b/i, emoji: '😴' },
-            { rx: /\b(hi|hello|hey|morning|gm|bye|goodbye|wave)\b/i, emoji: '👋' },
-            { rx: /\b(ok|okay|yes|good|nice|thumbs|done)\b/i, emoji: '👍' },
-            { rx: /\b(party|celebrate|bday|birthday|dance|yay)\b/i, emoji: '🥳' },
+            { rx: /\b(cute|adorable|blush|shy|aww|sweet|sharma)\b/i, emoji: '🥰' },
+            { rx: /\b(hug|cuddle|snuggle|miss|jhappi)\b/i, emoji: '🤗' },
+            { rx: /\b(laugh|lol|haha|hehe|funny|rofl|lmao|hasna|hasi|xd|giggle|chuckle)\b/i, emoji: '😂' },
+            { rx: /\b(happy|smile|joy|yay|cheer|grin|khush)\b/i, emoji: '😄' },
+            { rx: /\b(cry|crying|sad|tears|sob|hurt|broken|rona|udaas|dukh)\b/i, emoji: '😭' },
+            { rx: /\b(sorry|please|pls|beg|forgive|pout|maaf)\b/i, emoji: '🥺' },
+            { rx: /\b(angry|mad|rage|furious|grr|annoy|gussa|pissed|slap|smack|punch|bonk|fight|nope)\b/i, emoji: '😡' },
+            { rx: /\b(sleep|sleepy|night|goodnight|gn|tired|nap|neend|zzz)\b/i, emoji: '😴' },
+            { rx: /\b(hi|hello|hey|morning|gm|bye|goodbye|wave|tata)\b/i, emoji: '👋' },
+            { rx: /\b(ok|okay|yes|good|nice|thumbs|done|perfect|clap|thanks|shukriya)\b/i, emoji: '👍' },
+            { rx: /\b(party|celebrate|bday|birthday|dance|nach|yay)\b/i, emoji: '🥳' },
             { rx: /\b(fire|lit|hot|wow|amazing)\b/i, emoji: '🔥' },
-            { rx: /\b(cool|swag|boss|chill)\b/i, emoji: '😎' },
-            { rx: /\b(think|hmm|wonder|confused)\b/i, emoji: '🤔' }
+            { rx: /\b(cool|swag|boss|chill|attitude)\b/i, emoji: '😎' },
+            { rx: /\b(think|hmm|wonder|confused|soch)\b/i, emoji: '🤔' },
+            { rx: /\b(shock|omg|wtf|scared|fear|surprised|mindblown)\b/i, emoji: '😱' },
+            { rx: /\b(eat|food|yum|yummy|hungry|pizza|coffee|chai|tea)\b/i, emoji: '😋' }
+        ];
+
+        function buildMoodSvgDataUrl(mainEmoji, caption, c1, c2, badgeColor = '#ffffff') {
+            const safeEm = String(mainEmoji || '✨');
+            const safeCap = String(caption || '').replace(/[<>&"]/g, '');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect x="14" y="14" width="192" height="192" rx="48" fill="url(#g)"/><rect x="18" y="18" width="184" height="184" rx="44" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="4"/><text x="110" y="118" font-size="88" text-anchor="middle" dominant-baseline="central">${safeEm}</text><rect x="34" y="158" width="152" height="36" rx="18" fill="rgba(15,23,42,0.72)"/><text x="110" y="177" font-family="system-ui,-apple-system,sans-serif" font-size="18" font-weight="800" fill="${badgeColor}" text-anchor="middle" dominant-baseline="central" letter-spacing="1">${safeCap}</text></svg>`;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        const BUILTIN_MOOD_STICKERS = [
+            // Angry
+            { id: 'mood_ang_1', label: 'GRRR!', emojis: ['😡', '😠'], url: buildMoodSvgDataUrl('😡', 'GRRR!', '#ef4444', '#b91c1c') },
+            { id: 'mood_ang_2', label: 'RAGE!', emojis: ['🤬', '😡'], url: buildMoodSvgDataUrl('🤬', 'RAGE!', '#dc2626', '#7f1d1d') },
+            { id: 'mood_ang_3', label: 'HMPF!', emojis: ['😤', '😒', '🙄'], url: buildMoodSvgDataUrl('😤', 'HMPF!', '#f97316', '#c2410c') },
+            { id: 'mood_ang_4', label: 'NOPE!', emojis: ['💢', '👿', '😾'], url: buildMoodSvgDataUrl('💢', 'NOPE!', '#e11d48', '#881337') },
+            // Laugh & Smile
+            { id: 'mood_lgh_1', label: 'HAHAHA!', emojis: ['😂', '😄'], url: buildMoodSvgDataUrl('😂', 'HAHAHA!', '#f59e0b', '#d97706') },
+            { id: 'mood_lgh_2', label: 'ROFL!', emojis: ['🤣', '😆'], url: buildMoodSvgDataUrl('🤣', 'ROFL!', '#fb923c', '#ea580c') },
+            { id: 'mood_lgh_3', label: 'LMAO!', emojis: ['😹', '😁'], url: buildMoodSvgDataUrl('😹', 'LMAO!', '#eab308', '#ca8a04') },
+            { id: 'mood_lgh_4', label: 'HEHE!', emojis: ['🤭', '😜', '🤪', '😝'], url: buildMoodSvgDataUrl('😆', 'HEHE!', '#10b981', '#059669') },
+            { id: 'mood_sml_1', label: 'HAPPY!', emojis: ['😊', '🙂', '☺️'], url: buildMoodSvgDataUrl('😊', 'HAPPY!', '#22c55e', '#16a34a') },
+            { id: 'mood_sml_2', label: 'ANGEL', emojis: ['😇', '😌'], url: buildMoodSvgDataUrl('😇', 'SWEET!', '#06b6d4', '#0284c7') },
+            { id: 'mood_sml_3', label: 'HEHE WINK', emojis: ['😉', '😏'], url: buildMoodSvgDataUrl('😉', 'OHHH!', '#8b5cf6', '#6d28d9') },
+            // Love
+            { id: 'mood_lov_1', label: 'LOVE U', emojis: ['❤️', '💕', '💖', '💗'], url: buildMoodSvgDataUrl('❤️', 'LOVE U', '#f43f5e', '#be123c') },
+            { id: 'mood_lov_2', label: 'AWWW!', emojis: ['😍', '😻'], url: buildMoodSvgDataUrl('😍', 'AWWW!', '#ec4899', '#be185d') },
+            { id: 'mood_lov_3', label: 'MUAH!', emojis: ['😘', '💋'], url: buildMoodSvgDataUrl('😘', 'MUAH!', '#e879f9', '#a21caf') },
+            { id: 'mood_lov_4', label: 'SO CUTE', emojis: ['🥰', '🫶', '🌹'], url: buildMoodSvgDataUrl('🥰', 'SO CUTE', '#fb7185', '#e11d48') },
+            // Sad / Cry
+            { id: 'mood_sad_1', label: 'WAHHH!', emojis: ['😭', '😿'], url: buildMoodSvgDataUrl('😭', 'WAHHH!', '#3b82f6', '#1d4ed8') },
+            { id: 'mood_sad_2', label: 'PLSSS', emojis: ['🥺', '🥹'], url: buildMoodSvgDataUrl('🥺', 'PLSSS', '#6366f1', '#4338ca') },
+            { id: 'mood_sad_3', label: 'SO SAD', emojis: ['😢', '😞', '😔', '😥'], url: buildMoodSvgDataUrl('😢', 'SO SAD', '#64748b', '#334155') },
+            { id: 'mood_sad_4', label: 'HURT', emojis: ['💔', '😩', '😫'], url: buildMoodSvgDataUrl('💔', 'HURT', '#a855f7', '#6b21a8') },
+            // Hug
+            { id: 'mood_hug_1', label: 'HUGGIE!', emojis: ['🤗'], url: buildMoodSvgDataUrl('🤗', 'HUGGIE!', '#f59e0b', '#ea580c') },
+            { id: 'mood_hug_2', label: 'TIGHT HUG', emojis: ['🫂', '🤝'], url: buildMoodSvgDataUrl('🫂', 'TIGHT HUG', '#ec4899', '#be185d') },
+            // OK / Clap / Pray
+            { id: 'mood_ok_1', label: 'DONE!', emojis: ['👍', '✅', '🫡'], url: buildMoodSvgDataUrl('👍', 'DONE!', '#22c55e', '#15803d') },
+            { id: 'mood_ok_2', label: 'PERFECT', emojis: ['👌', '💯'], url: buildMoodSvgDataUrl('💯', '100%', '#3b82f6', '#1e40af') },
+            { id: 'mood_ok_3', label: 'BRAVO!', emojis: ['👏', '🙌'], url: buildMoodSvgDataUrl('👏', 'BRAVO!', '#06b6d4', '#0e7490') },
+            { id: 'mood_ok_4', label: 'PLEASE', emojis: ['🙏'], url: buildMoodSvgDataUrl('🙏', 'PLEASE', '#8b5cf6', '#5b21b6') },
+            // Fire / Cool / Party
+            { id: 'mood_fir_1', label: 'LIT!', emojis: ['🔥', '⚡'], url: buildMoodSvgDataUrl('🔥', 'LIT!', '#f97316', '#dc2626') },
+            { id: 'mood_fir_2', label: 'SWAG', emojis: ['😎', '👑'], url: buildMoodSvgDataUrl('😎', 'SWAG', '#1e293b', '#0f172a') },
+            { id: 'mood_fir_3', label: 'PARTY!', emojis: ['🥳', '🎉', '🎊', '💃', '🕺'], url: buildMoodSvgDataUrl('🥳', 'PARTY!', '#ec4899', '#7c3aed') },
+            { id: 'mood_fir_4', label: 'WOW!', emojis: ['🤩', '✨'], url: buildMoodSvgDataUrl('🤩', 'WOW!', '#eab308', '#ea580c') },
+            { id: 'mood_fir_5', label: 'HAPPY BDAY', emojis: ['🎂', '🎁', '🎈'], url: buildMoodSvgDataUrl('🎂', 'CELEBRATE!', '#ec4899', '#f59e0b') },
+            // Sleep
+            { id: 'mood_slp_1', label: 'ZZZ...', emojis: ['😴', '💤'], url: buildMoodSvgDataUrl('😴', 'ZZZ...', '#4f46e5', '#1e1b4b') },
+            { id: 'mood_slp_2', label: 'SLEEPY', emojis: ['🥱', '😪'], url: buildMoodSvgDataUrl('🥱', 'SLEEPY', '#6366f1', '#312e81') },
+            { id: 'mood_slp_3', label: 'GN!', emojis: ['🌙'], url: buildMoodSvgDataUrl('🌙', 'GOOD NIGHT', '#334155', '#0f172a') },
+            // Wave
+            { id: 'mood_wav_1', label: 'HIII!', emojis: ['👋'], url: buildMoodSvgDataUrl('👋', 'HIII!', '#10b981', '#047857') },
+            { id: 'mood_wav_2', label: 'HELLOOO', emojis: ['🙋'], url: buildMoodSvgDataUrl('🙋', 'HELLOOO', '#0ea5e9', '#0369a1') },
+            // Think
+            { id: 'mood_thk_1', label: 'HMMM...', emojis: ['🤔', '🧐'], url: buildMoodSvgDataUrl('🤔', 'HMMM...', '#8b5cf6', '#4c1d95') },
+            { id: 'mood_thk_2', label: 'REALLY?', emojis: ['🤨', '❓'], url: buildMoodSvgDataUrl('🤨', 'REALLY?', '#f59e0b', '#b45309') },
+            // Shock
+            { id: 'mood_shk_1', label: 'OMG!!', emojis: ['😱', '😨', '😰'], url: buildMoodSvgDataUrl('😱', 'OMG!!', '#ef4444', '#7e22ce') },
+            { id: 'mood_shk_2', label: 'MIND BLOWN', emojis: ['🤯', '😲', '😮'], url: buildMoodSvgDataUrl('🤯', 'MIND BLOWN', '#f97316', '#9333ea') },
+            { id: 'mood_shk_3', label: 'WAIT WHAT', emojis: ['😳', '🫣', '👀'], url: buildMoodSvgDataUrl('👀', 'WAIT WHAT', '#0284c7', '#1e3a8a') },
+            // Food
+            { id: 'mood_yum_1', label: 'YUMMY!', emojis: ['😋', '🤤'], url: buildMoodSvgDataUrl('😋', 'YUMMY!', '#f43f5e', '#ea580c') },
+            { id: 'mood_yum_2', label: 'COFFEE!', emojis: ['☕'], url: buildMoodSvgDataUrl('☕', 'COFFEE!', '#92400e', '#451a03') },
+            { id: 'mood_yum_3', label: 'TREAT!', emojis: ['🍕', '🍔', '🍰', '🍫'], url: buildMoodSvgDataUrl('🍕', 'TREAT!', '#f59e0b', '#b91c1c') }
         ];
 
         let tagModeActive = false;
@@ -5319,6 +5784,16 @@
                 }
             });
             return set;
+        }
+
+        function inferKeywordEmojisFromLabel(label, packName = '') {
+            const words = `${label || ''} ${packName || ''}`.replace(/[_-]+/g, ' ').trim();
+            if (!words) return [];
+            const hits = [];
+            KEYWORD_EMOJI_RULES.forEach((rule) => {
+                if (rule.rx.test(words)) hits.push(rule.emoji);
+            });
+            return hits;
         }
 
         function extractEmojisFromText(text) {
@@ -5367,8 +5842,8 @@
 
             (localIdbPacks || []).forEach((lp) => {
                 if (!lp || !lp.id || !Array.isArray(lp.items) || lp.items.length === 0) return;
-                // If this local pack was previously synced and later deleted remotely on another device, purge local copy
-                if (hasLoadedRemotePacks && lp.synced && !syncedStickerPacksMap[lp.id]) {
+                // Only purge local synced copy if remote map has truly loaded non-empty state and explicitly removed it
+                if (hasLoadedRemotePacks && lp.synced && Object.keys(syncedStickerPacksMap || {}).length > 0 && !syncedStickerPacksMap[lp.id]) {
                     idbDeleteZipPack(lp.id);
                     revokePackBlobUrls(lp);
                     return;
@@ -5393,7 +5868,7 @@
                         return {
                             ...rit,
                             blob: match ? match.blob : undefined,
-                            emojis: Array.isArray(rit.emojis) ? rit.emojis : (match?.emojis || [])
+                            emojis: (Array.isArray(rit.emojis) && rit.emojis.length > 0) ? rit.emojis : (match?.emojis || [])
                         };
                     });
                     // Keep any local-only items that were too large to cloud sync
@@ -5424,16 +5899,56 @@
             browserZipPacks = Array.from(mergedMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
 
             const hasAnyStickers = browserZipPacks.length > 0 || getRecentChatStickers().length > 0;
-            if (hasAnyStickers && (activeStickerTab === 'add_zip' || (activeStickerTab !== 'all_stickers' && activeStickerTab !== 'quick_temp' && !browserZipPacks.some((p) => p.id === activeStickerTab)))) {
+            if (hasAnyStickers && (activeStickerTab === 'add_zip' || (activeStickerTab !== 'all_stickers' && activeStickerTab !== 'mood_builtin' && activeStickerTab !== 'quick_temp' && !browserZipPacks.some((p) => p.id === activeStickerTab)))) {
                 activeStickerTab = 'all_stickers';
-            } else if (!hasAnyStickers && activeStickerTab !== 'quick_temp') {
-                activeStickerTab = 'add_zip';
+            } else if (!hasAnyStickers && activeStickerTab !== 'quick_temp' && activeStickerTab !== 'mood_builtin') {
+                activeStickerTab = 'all_stickers';
             }
 
             if (DOM.stickerPickerPanel && !DOM.stickerPickerPanel.classList.contains('hidden')) {
                 renderStickerTabsAndGrid();
             }
             updateEmojiStickerSuggestions();
+            preloadAllStickers();
+        }
+
+        function recordRecentChatStickersFromMessages(msgList) {
+            if (!Array.isArray(msgList) || msgList.length === 0) return;
+            const now = Date.now();
+            const mapByUrl = new Map();
+            (savedRecentChatStickers || []).forEach((it) => {
+                if (!it || !it.url) return;
+                if (it.expiresAt && now > Number(it.expiresAt)) return;
+                mapByUrl.set(it.url, it);
+            });
+            let changed = false;
+            msgList.forEach((m) => {
+                if (!m || (m.type || '').toLowerCase() !== 'sticker' || !m.text) return;
+                const url = String(m.text);
+                if (url.startsWith('blob:') || url.startsWith('data:image/svg+xml')) return;
+                if (m.isTempSticker && m.expiresAt && now > Number(m.expiresAt)) return;
+                const isVid = m.stickerKind === 'video' || /\.(webm|mp4)(\?|$)/i.test(url);
+                const isTgs = m.stickerKind === 'tgs' || /\.tgs(\?|$)/i.test(url);
+                const isGif = /\.gif(\?|$)/i.test(url) || isVid;
+                const entry = {
+                    id: `chatstk_${url.slice(-16).replace(/[^a-zA-Z0-9]/g, '')}`,
+                    label: m.stickerLabel || 'Sticker',
+                    kind: isGif ? 'gif' : 'sticker',
+                    isVideo: isVid,
+                    isTgs,
+                    url,
+                    expiresAt: m.isTempSticker && m.expiresAt ? Number(m.expiresAt) : null,
+                    emojis: extractEmojisFromText(m.stickerLabel || ''),
+                    fromChatHistory: true
+                };
+                mapByUrl.set(url, entry);
+                changed = true;
+            });
+            if (changed) {
+                savedRecentChatStickers = Array.from(mapByUrl.values()).slice(-60);
+                try { localStorage.setItem(RECENT_CHAT_STICKERS_CACHE_KEY, JSON.stringify(savedRecentChatStickers)); } catch (e) { }
+                preloadAllStickers();
+            }
         }
 
         function getRecentChatStickers() {
@@ -5445,7 +5960,7 @@
                 if (!m || (m.type || '').toLowerCase() !== 'sticker' || !m.text) continue;
                 if (m.isTempSticker && m.expiresAt && now > Number(m.expiresAt)) continue;
                 const url = String(m.text);
-                if (seenUrls.has(url)) continue;
+                if (url.startsWith('blob:') || seenUrls.has(url)) continue;
                 seenUrls.add(url);
                 const isVid = m.stickerKind === 'video' || /\.(webm|mp4)(\?|$)/i.test(url);
                 const isTgs = m.stickerKind === 'tgs' || /\.tgs(\?|$)/i.test(url);
@@ -5462,7 +5977,88 @@
                 });
                 if (recent.length >= 60) break;
             }
+            for (let i = savedRecentChatStickers.length - 1; i >= 0 && recent.length < 60; i--) {
+                const it = savedRecentChatStickers[i];
+                if (!it || !it.url || seenUrls.has(it.url)) continue;
+                if (it.expiresAt && now > Number(it.expiresAt)) continue;
+                seenUrls.add(it.url);
+                recent.push(it);
+            }
             return recent;
+        }
+
+        async function saveStickerToMyPack(msg) {
+            if (!msg || !msg.text) return;
+            const url = String(msg.text);
+            const SAVED_PACK_ID = 'saved_chat_stickers';
+            const isVid = msg.stickerKind === 'video' || /\.(webm|mp4)(\?|$)/i.test(url);
+            const isTgs = msg.stickerKind === 'tgs' || /\.tgs(\?|$)/i.test(url);
+            const isGif = /\.gif(\?|$)/i.test(url) || isVid;
+
+            let targetPack = (localIdbPacks || []).find((p) => p.id === SAVED_PACK_ID) || (browserZipPacks || []).find((p) => p.id === SAVED_PACK_ID);
+            if (targetPack && (targetPack.items || []).some((it) => it && it.url === url)) {
+                showToast("⭐ Already in Saved Stickers!");
+                return;
+            }
+
+            const newItem = {
+                id: `saved_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                label: msg.stickerLabel || 'Saved Sticker',
+                kind: isGif ? 'gif' : 'sticker',
+                isVideo: isVid,
+                isTgs,
+                url,
+                emojis: extractEmojisFromText(msg.stickerLabel || '')
+            };
+
+            if (!targetPack) {
+                targetPack = {
+                    id: SAVED_PACK_ID,
+                    name: '⭐ Saved',
+                    createdAt: Date.now(),
+                    addedBy: currentUser || 'sahil',
+                    synced: true,
+                    items: [newItem]
+                };
+                localIdbPacks = [...localIdbPacks, targetPack];
+            } else {
+                targetPack = {
+                    ...targetPack,
+                    synced: true,
+                    items: [...(targetPack.items || []), newItem].slice(-MAX_ITEMS_PER_ZIP_PACK)
+                };
+                localIdbPacks = [...localIdbPacks.filter((p) => p.id !== SAVED_PACK_ID), targetPack];
+            }
+
+            await idbSaveZipPack(targetPack);
+            syncedStickerPacksMap = {
+                ...(syncedStickerPacksMap || {}),
+                [SAVED_PACK_ID]: {
+                    id: SAVED_PACK_ID,
+                    name: targetPack.name,
+                    createdAt: targetPack.createdAt,
+                    addedBy: targetPack.addedBy || currentUser || 'sahil',
+                    synced: true,
+                    items: targetPack.items.map((it) => ({
+                        id: it.id,
+                        label: it.label || 'Sticker',
+                        kind: it.kind || 'sticker',
+                        isVideo: !!it.isVideo,
+                        isTgs: !!it.isTgs,
+                        emojis: Array.isArray(it.emojis) ? it.emojis : [],
+                        url: it.url || ''
+                    })).filter((it) => it.url)
+                }
+            };
+            try { localStorage.setItem(SYNCED_PACKS_LOCAL_CACHE_KEY, JSON.stringify(syncedStickerPacksMap)); } catch (e) { }
+            rebuildMergedStickerPacks();
+            try {
+                await set(ref(db, `${SYNCED_PACKS_DB_PATH}/${SAVED_PACK_ID}`), {
+                    ...syncedStickerPacksMap[SAVED_PACK_ID],
+                    secret_key: "SahilCodeLab"
+                });
+            } catch (e) { }
+            showToast("⭐ Sticker saved permanently!");
         }
 
         function getAllAvailableStickersList() {
@@ -5472,7 +6068,7 @@
                 (pack.items || []).forEach((it) => {
                     if (!it || seenIds.has(it.id)) return;
                     seenIds.add(it.id);
-                    all.push({ ...it, _packId: pack.id });
+                    all.push({ ...it, _packId: pack.id, _packName: pack.name || '' });
                 });
             });
             // Include non-expired chat stickers not already inside a pack
@@ -5487,8 +6083,7 @@
 
         function openAllStickersPicker() {
             if (!DOM.stickerPickerPanel) return;
-            const allList = getAllAvailableStickersList();
-            activeStickerTab = allList.length > 0 ? 'all_stickers' : 'add_zip';
+            activeStickerTab = 'all_stickers';
             activeKindFilter = 'all';
             tagModeActive = false;
             activeTagItemId = null;
@@ -5508,10 +6103,59 @@
             const unsub = onValue(packsRef, (snap) => {
                 const val = snap.val();
                 syncedStickerPacksMap = (val && typeof val === 'object') ? val : {};
+                try {
+                    localStorage.setItem(SYNCED_PACKS_LOCAL_CACHE_KEY, JSON.stringify(syncedStickerPacksMap));
+                } catch (e) { }
                 hasLoadedRemotePacks = true;
                 rebuildMergedStickerPacks();
             });
             sessionUnsubs.push(unsub);
+        }
+
+        function matchEmojiAgainstStickerSources(em, allStickers) {
+            const normInputEm = normalizeEmojiToken(em);
+            const relatedTokens = getRelatedEmojiTokens(em);
+            const exactHits = [];
+            const relatedHits = [];
+            const moodHits = [];
+            const seenIds = new Set();
+
+            // 1. Match user's imported packs & recent chat stickers (explicit tags + inferred label/pack mood)
+            allStickers.forEach((item) => {
+                if (!item || seenIds.has(item.id)) return;
+                const explicitTags = Array.isArray(item.emojis) ? item.emojis : [];
+                const inferredTags = inferKeywordEmojisFromLabel(item.label, item._packName);
+                const combinedTags = [...explicitTags, ...inferredTags];
+                const normTags = combinedTags.map(normalizeEmojiToken);
+                if (normTags.includes(normInputEm)) {
+                    seenIds.add(item.id);
+                    exactHits.push(item);
+                } else if (relatedTokens.size > 0 && normTags.some((nt) => relatedTokens.has(nt))) {
+                    seenIds.add(item.id);
+                    relatedHits.push(item);
+                }
+            });
+
+            // 2. Match built-in mood stickers strictly for this emotion
+            BUILTIN_MOOD_STICKERS.forEach((bm) => {
+                if (seenIds.has(bm.id)) return;
+                const normTags = bm.emojis.map(normalizeEmojiToken);
+                if (normTags.includes(normInputEm) || (relatedTokens.size > 0 && normTags.some((nt) => relatedTokens.has(nt)))) {
+                    seenIds.add(bm.id);
+                    moodHits.push({
+                        ...bm,
+                        kind: 'sticker',
+                        isVideo: false,
+                        isTgs: false,
+                        isBuiltinMood: true
+                    });
+                }
+            });
+
+            return {
+                items: [...exactHits, ...relatedHits, ...moodHits].slice(0, 24),
+                hasCustomHits: exactHits.length > 0 || relatedHits.length > 0
+            };
         }
 
         function findStickersMatchingInput(rawText) {
@@ -5521,38 +6165,20 @@
             if (inputEmojis.length === 0) return { emoji: null, items: [], isFallback: false };
 
             const allStickers = getAllAvailableStickersList();
-            if (allStickers.length === 0) return { emoji: inputEmojis[inputEmojis.length - 1], items: [], isFallback: false };
-
             const orderedEmojis = [...inputEmojis].reverse();
-            const exactHits = [];
-            const relatedHits = [];
-            const seenIds = new Set();
-            let matchedDisplayEmoji = orderedEmojis[0];
 
-            orderedEmojis.forEach((em) => {
-                const normInputEm = normalizeEmojiToken(em);
-                const relatedTokens = getRelatedEmojiTokens(em);
-                allStickers.forEach((item) => {
-                    if (!item || seenIds.has(item.id)) return;
-                    const tags = Array.isArray(item.emojis) ? item.emojis : [];
-                    const normTags = tags.map(normalizeEmojiToken);
-                    if (normTags.includes(normInputEm)) {
-                        matchedDisplayEmoji = em;
-                        seenIds.add(item.id);
-                        exactHits.push(item);
-                    } else if (relatedTokens.size > 0 && normTags.some((nt) => relatedTokens.has(nt))) {
-                        seenIds.add(item.id);
-                        relatedHits.push(item);
-                    }
-                });
-            });
-
-            if (exactHits.length > 0 || relatedHits.length > 0) {
-                return { emoji: matchedDisplayEmoji, items: [...exactHits, ...relatedHits].slice(0, 30), isFallback: false };
+            // Match the latest emoji first so typing angry vs laugh always gives pure mood-specific stickers
+            for (const em of orderedEmojis) {
+                const res = matchEmojiAgainstStickerSources(em, allStickers);
+                if (res.items.length > 0) {
+                    return {
+                        emoji: em,
+                        items: res.items,
+                        isFallback: !res.hasCustomHits
+                    };
+                }
             }
-
-            // Tier 3 Fallback: if uploaded pack has no emoji tags for this emoji yet, show pack/recent stickers in the Telegram popup grid
-            return { emoji: matchedDisplayEmoji, items: allStickers.slice(0, 30), isFallback: true };
+            return { emoji: orderedEmojis[0], items: [], isFallback: true };
         }
 
         async function saveStickerItemEmojis(packId, itemId, nextEmojis) {
@@ -5597,13 +6223,16 @@
 
         async function sendPackItem(item) {
             if (!item || !currentUser) return;
-            if (item.url) {
+            const effectiveUrl = item.url || item._sessionTempUrl;
+            if (effectiveUrl) {
                 const sKind = item.isVideo ? 'video' : (item.isTgs ? 'tgs' : 'image');
-                await sendStickerMessage(item.url, item.label || 'Sticker', false, sKind);
+                await sendStickerMessage(effectiveUrl, item.label || 'Sticker', !Boolean(item.url), sKind);
                 return;
             }
             if (item.blob) {
-                await handleTempStickerUpload(item.blob, item.label || 'Sticker', item);
+                const localPreviewUrl = getCachedBlobUrl(item);
+                const sKind = item.isVideo ? 'video' : (item.isTgs ? 'tgs' : 'image');
+                await handleTempStickerUpload(item.blob, item.label || 'Sticker', item, localPreviewUrl, sKind);
             } else {
                 showToast("⚠️ Sticker file unavailable offline.");
             }
@@ -5622,7 +6251,7 @@
                 DOM.emojiStickerSuggestBar.innerHTML = '';
                 return;
             }
-            const { emoji, items, isFallback } = findStickersMatchingInput(val);
+            const { emoji, items } = findStickersMatchingInput(val);
             if (!emoji || items.length === 0) {
                 DOM.emojiStickerSuggestBar.classList.add('hidden');
                 DOM.emojiStickerSuggestBar.innerHTML = '';
@@ -5640,8 +6269,21 @@
 
             const hint = document.createElement('span');
             hint.className = 'suggest-hint-text';
-            hint.textContent = isFallback ? `Tap a sticker to send & save for ${emoji}` : 'Tap any sticker to send';
+            hint.textContent = 'Tap to send';
             headerRow.appendChild(hint);
+
+            if (browserZipPacks.length > 0) {
+                const browseBtn = document.createElement('button');
+                browseBtn.type = 'button';
+                browseBtn.className = 'suggest-browse-btn';
+                browseBtn.textContent = 'All Packs';
+                browseBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    DOM.emojiStickerSuggestBar.classList.add('hidden');
+                    openAllStickersPicker();
+                };
+                headerRow.appendChild(browseBtn);
+            }
 
             const closeSuggestBtn = document.createElement('button');
             closeSuggestBtn.type = 'button';
@@ -5675,13 +6317,13 @@
                     const url = getPackItemDisplayUrl(item);
                     if (!url) return;
                     if (item.isVideo) {
-                        btn.innerHTML = `<video src="${url}" autoplay loop muted playsinline style="width:54px;height:54px;object-fit:contain;pointer-events:none;"></video>`;
+                        btn.innerHTML = `<video src="${url}" autoplay loop muted playsinline preload="auto" style="width:58px;height:58px;max-width:100%;object-fit:contain;pointer-events:none;"></video>`;
                     } else {
-                        btn.innerHTML = `<img src="${url}" alt="${escapeHtmlStr(item.label || 'Sticker')}" loading="lazy" decoding="async">`;
+                        btn.innerHTML = `<img src="${url}" alt="${escapeHtmlStr(item.label || 'Sticker')}" loading="eager" decoding="async">`;
                     }
                 }
 
-                btn.onclick = async (e) => {
+                btn.onclick = (e) => {
                     e.stopPropagation();
                     dismissedSuggestInputValue = null;
                     if (DOM.messageInput) {
@@ -5692,8 +6334,7 @@
                     DOM.emojiStickerSuggestBar.classList.add('hidden');
                     DOM.emojiStickerSuggestBar.innerHTML = '';
 
-                    // Auto-learn: link the typed emoji to this pack sticker for instant exact matches next time
-                    if (item._packId && emoji) {
+                    if (item._packId && !item.isBuiltinMood && emoji) {
                         const existingEmojis = Array.isArray(item.emojis) ? [...item.emojis] : [];
                         const normEm = normalizeEmojiToken(emoji);
                         if (!existingEmojis.some((x) => normalizeEmojiToken(x) === normEm)) {
@@ -5702,7 +6343,7 @@
                         }
                     }
 
-                    await sendPackItem(item);
+                    sendPackItem(item);
                 };
                 gridEl.appendChild(btn);
             });
@@ -5795,18 +6436,20 @@
             if (!currentUser || !stickerUrl) return;
             setTyping(false);
 
+            const activeReply = replyingTo || null;
+            if (DOM.stickerPickerPanel) DOM.stickerPickerPanel.classList.add('hidden');
+            if (DOM.stickerToggleBtn) DOM.stickerToggleBtn.classList.remove('active');
+            cancelTopBars();
+
             if (isIncognitoActive) {
-                await sendIncognitoMessage({
+                sendIncognitoMessage({
                     type: 'sticker',
                     text: String(stickerUrl),
                     stickerLabel: String(stickerLabel || 'Sticker'),
                     stickerKind: stickerKind || 'image',
-                    replyTo: replyingTo || null,
+                    replyTo: activeReply,
                     tempStoragePath: tempStoragePath || null
-                });
-                if (DOM.stickerPickerPanel) DOM.stickerPickerPanel.classList.add('hidden');
-                if (DOM.stickerToggleBtn) DOM.stickerToggleBtn.classList.remove('active');
-                cancelTopBars();
+                }).catch(() => {});
                 scrollToBottom(true);
                 return;
             }
@@ -5826,18 +6469,30 @@
                 payload.isTempSticker = true;
                 payload.expiresAt = Date.now() + TEMP_STICKER_TTL_MS;
             }
-            if (replyingTo) payload.replyTo = replyingTo;
+            if (activeReply) payload.replyTo = activeReply;
 
-            await push(ref(db, getCurrentMessagesPath()), payload);
+            const newMsgRef = push(ref(db, getCurrentMessagesPath()));
+            const newKey = newMsgRef.key;
+            if (newKey) {
+                newestLoadedKey = newKey;
+                const optimisticMsg = { ...payload, timestamp: Date.now() };
+                const el = createMessageElement(newKey, optimisticMsg);
+                if (el && DOM.messagesArea) {
+                    DOM.messagesArea.insertBefore(el, DOM.liveTypingBubble);
+                }
+                recordRecentChatStickersFromMessages([optimisticMsg]);
+            }
+            scrollToBottom(true);
+
+            set(newMsgRef, payload).catch((err) => {
+                console.warn('Sticker send error:', err);
+                showToast("⚠️ Could not send sticker");
+            });
             enforceChatStickerLimit(MAX_CHAT_STICKER_MESSAGES).catch(() => {});
             if (isMsgNotificationEnabled) {
                 sendNotificationDispatch(currentUser, '✨ Sent a sticker');
                 sendEmailNotification(currentUser, '[Sent a Sticker]');
             }
-            if (DOM.stickerPickerPanel) DOM.stickerPickerPanel.classList.add('hidden');
-            if (DOM.stickerToggleBtn) DOM.stickerToggleBtn.classList.remove('active');
-            cancelTopBars();
-            scrollToBottom(true);
         }
 
         async function isAnimatedWebPFile(file) {
@@ -5907,7 +6562,7 @@
             } catch (e) { }
         }
 
-        async function handleTempStickerUpload(file, stickerLabel = 'Sticker', itemMeta = null) {
+        async function handleTempStickerUpload(file, stickerLabel = 'Sticker', itemMeta = null, localPreviewUrl = null, preKind = null) {
             if (!file || !currentUser) return;
             const fType = String(file.type || itemMeta?.mime || '').toLowerCase();
             const isTgs = Boolean(itemMeta?.isTgs || /\.tgs$/i.test(file.name || '') || fType.includes('tgsticker'));
@@ -5918,8 +6573,45 @@
                 showToast("⚠️ Unsupported format. Use Sticker, GIF, WebP, PNG, WebM, MP4, or TGS.");
                 return;
             }
-            DOM.uploadingBanner.innerText = "Sending...";
-            DOM.uploadingBanner.classList.remove('hidden');
+
+            const wasPermanentUrl = Boolean(itemMeta?.url);
+            let createdOwnPreviewUrl = false;
+            if (!localPreviewUrl && !isTgs) {
+                try {
+                    localPreviewUrl = URL.createObjectURL(file);
+                    createdOwnPreviewUrl = true;
+                } catch (e) { }
+            }
+
+            // Close picker immediately and render optimistic sticker bubble if we have a local preview
+            const activeReply = replyingTo || null;
+            if (DOM.stickerPickerPanel) DOM.stickerPickerPanel.classList.add('hidden');
+            if (DOM.stickerToggleBtn) DOM.stickerToggleBtn.classList.remove('active');
+            cancelTopBars();
+
+            let optimisticWrap = null;
+            if (localPreviewUrl && !isIncognitoActive) {
+                const tempKey = 'optstk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+                const optMsg = {
+                    sender: currentUser,
+                    senderDeviceId: getDeviceId(),
+                    text: localPreviewUrl,
+                    stickerLabel: String(stickerLabel || 'Sticker'),
+                    stickerKind: preKind || (isVideo ? 'video' : (isTgs ? 'tgs' : 'image')),
+                    type: 'sticker',
+                    status: 'sent',
+                    timestamp: Date.now()
+                };
+                if (activeReply) optMsg.replyTo = activeReply;
+                optimisticWrap = createMessageElement(tempKey, optMsg);
+                if (optimisticWrap && DOM.messagesArea) {
+                    DOM.messagesArea.insertBefore(optimisticWrap, DOM.liveTypingBubble);
+                    scrollToBottom(true);
+                }
+            } else {
+                DOM.uploadingBanner.innerText = "Sending...";
+                DOM.uploadingBanner.classList.remove('hidden');
+            }
 
             try {
                 const isGif = fType === 'image/gif';
@@ -5937,6 +6629,7 @@
                     contentType = 'application/gzip';
                     stickerKind = 'tgs';
                     if (file.size > 500 * 1024) {
+                        if (optimisticWrap) optimisticWrap.remove();
                         DOM.uploadingBanner.classList.add('hidden');
                         showToast("⚠️ TGS sticker too large (max 500 KB).");
                         return;
@@ -5946,6 +6639,7 @@
                     contentType = fType.includes('mp4') ? 'video/mp4' : 'video/webm';
                     stickerKind = 'video';
                     if (file.size > 1800 * 1024) {
+                        if (optimisticWrap) optimisticWrap.remove();
                         DOM.uploadingBanner.classList.add('hidden');
                         showToast("⚠️ Video sticker too large (max 1.8 MB).");
                         return;
@@ -5954,6 +6648,7 @@
                     ext = isGif ? 'gif' : (isApng ? 'png' : 'webp');
                     contentType = isGif ? 'image/gif' : (isApng ? 'image/png' : 'image/webp');
                     if (file.size > 1800 * 1024) {
+                        if (optimisticWrap) optimisticWrap.remove();
                         DOM.uploadingBanner.classList.add('hidden');
                         showToast("⚠️ Animated file too large (max 1.8 MB).");
                         return;
@@ -5964,7 +6659,7 @@
                     fallbackDataUrl = comp.dataUrl;
                 }
 
-                await pruneOldTempStickersInStorage();
+                pruneOldTempStickersInStorage().catch(() => {});
                 const incogPrefix = isIncognitoActive ? 'incog_' : '';
                 const fileName = `temp_stickers/${incogPrefix}stk_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
                 let finalUrl = null;
@@ -5988,8 +6683,28 @@
                     throw new Error(error ? error.message : 'Sticker upload failed');
                 }
 
-                await sendStickerMessage(finalUrl, stickerLabel || 'Sticker', true, stickerKind, uploadedStoragePath);
+                // Cache uploaded temp URL on session metadata so repeat sends are 0ms while preserving 24h TTL
+                if (itemMeta && itemMeta.id && !wasPermanentUrl) {
+                    itemMeta._sessionTempUrl = finalUrl;
+                    if (localPreviewUrl) remoteBlobUrlCache.set(finalUrl, localPreviewUrl);
+                } else if (createdOwnPreviewUrl && localPreviewUrl) {
+                    remoteBlobUrlCache.set(finalUrl, localPreviewUrl);
+                }
+
+                if (optimisticWrap) {
+                    const optKey = optimisticWrap.id ? optimisticWrap.id.replace('wrapper-', '') : '';
+                    if (optKey) removeMessageLocallyByKey(optKey);
+                    else optimisticWrap.remove();
+                }
+
+                replyingTo = activeReply;
+                await sendStickerMessage(finalUrl, stickerLabel || 'Sticker', !wasPermanentUrl, stickerKind, uploadedStoragePath);
             } catch (err) {
+                if (optimisticWrap) {
+                    const optKey = optimisticWrap.id ? optimisticWrap.id.replace('wrapper-', '') : '';
+                    if (optKey) removeMessageLocallyByKey(optKey);
+                    else optimisticWrap.remove();
+                }
                 showToast("⚠️ Could not send: " + (err?.message || 'Error'));
             } finally {
                 DOM.uploadingBanner.classList.add('hidden');
@@ -6910,13 +7625,13 @@
                     vid.loop = true;
                     vid.muted = true;
                     vid.playsInline = true;
-                    vid.preload = 'metadata';
+                    vid.preload = 'auto';
                     btn.appendChild(vid);
                 } else {
                     const img = document.createElement('img');
                     img.src = url;
                     img.alt = item.label || 'Sticker';
-                    img.loading = 'lazy';
+                    img.loading = 'eager';
                     img.decoding = 'async';
                     btn.appendChild(img);
                 }
@@ -6974,10 +7689,12 @@
             cleanupGridLottieAnims();
 
             const allAvailableItems = getAllAvailableStickersList();
-            const hasAllTab = allAvailableItems.length > 0;
+            const builtinMoodItems = BUILTIN_MOOD_STICKERS.map((bm) => ({ ...bm, kind: 'sticker', isVideo: false, isTgs: false, isBuiltinMood: true }));
+            const hasAllTab = allAvailableItems.length > 0 || builtinMoodItems.length > 0;
             const validTabIds = [
                 ...(hasAllTab ? ['all_stickers'] : []),
                 ...browserZipPacks.map((p) => p.id),
+                'mood_builtin',
                 'add_zip',
                 'quick_temp'
             ];
@@ -6985,14 +7702,15 @@
                 activeStickerTab = hasAllTab ? 'all_stickers' : 'add_zip';
             }
 
-            // 1. Render Pack/Category Tabs Bar (All Categories first, then separate packs with counts, Add Pack, Quick Send)
+            // 1. Render Pack/Category Tabs Bar (All Categories first, then separate packs with counts, Moods, Add Pack, Quick Send)
             DOM.stickerTabsBar.innerHTML = '';
 
             if (hasAllTab) {
                 const allBtn = document.createElement('button');
                 allBtn.type = 'button';
                 allBtn.className = 'sticker-tab-btn' + (activeStickerTab === 'all_stickers' ? ' active' : '');
-                allBtn.textContent = `🌟 All (${allAvailableItems.length})`;
+                const totalAllCount = allAvailableItems.length > 0 ? allAvailableItems.length : builtinMoodItems.length;
+                allBtn.textContent = `🌟 All (${totalAllCount})`;
                 allBtn.onclick = () => {
                     activeStickerTab = 'all_stickers';
                     activeKindFilter = 'all';
@@ -7019,6 +7737,7 @@
             });
 
             const utilityTabs = [
+                { id: 'mood_builtin', label: `😊 Moods (${builtinMoodItems.length})` },
                 { id: 'add_zip', label: '➕ Add Pack' },
                 { id: 'quick_temp', label: '⚡ Quick Send' }
             ];
@@ -7040,8 +7759,11 @@
 
             // 2. Render Sticker vs GIF Separation Filter Bar + Tag Emojis + Rename / Remove Category
             const isAllView = activeStickerTab === 'all_stickers' && hasAllTab;
-            const currentPack = isAllView ? null : browserZipPacks.find((p) => p.id === activeStickerTab);
-            const activeItemsSource = isAllView ? allAvailableItems : (currentPack ? (currentPack.items || []) : null);
+            const isMoodBuiltinView = activeStickerTab === 'mood_builtin';
+            const currentPack = (isAllView || isMoodBuiltinView) ? null : browserZipPacks.find((p) => p.id === activeStickerTab);
+            const activeItemsSource = isMoodBuiltinView
+                ? builtinMoodItems
+                : (isAllView ? (allAvailableItems.length > 0 ? allAvailableItems : builtinMoodItems) : (currentPack ? (currentPack.items || []) : null));
 
             if (DOM.stickerKindBar) {
                 DOM.stickerKindBar.classList.toggle('hidden', !activeItemsSource);
@@ -7296,13 +8018,24 @@
                     });
                 });
 
-                const recentOnlyItems = filteredItems.filter((item) => !item._packId && !renderedIds.has(item.id));
+                const recentOnlyItems = filteredItems.filter((item) => !item._packId && !item.isBuiltinMood && !renderedIds.has(item.id));
                 if (recentOnlyItems.length > 0) {
                     const recentHeading = document.createElement('div');
                     recentHeading.className = 'sticker-category-heading';
                     recentHeading.innerHTML = `<div class="sticker-category-title"><span>🕒 Recent Chat Stickers</span><span class="sticker-category-count">${recentOnlyItems.length}</span></div>`;
                     frag.appendChild(recentHeading);
                     recentOnlyItems.forEach((item) => {
+                        const btn = createStickerGridButton(item, null);
+                        if (btn) frag.appendChild(btn);
+                    });
+                }
+                const moodFallbackItems = filteredItems.filter((item) => item.isBuiltinMood && !renderedIds.has(item.id));
+                if (moodFallbackItems.length > 0) {
+                    const moodHeading = document.createElement('div');
+                    moodHeading.className = 'sticker-category-heading';
+                    moodHeading.innerHTML = `<div class="sticker-category-title"><span>😊 Mood Stickers</span><span class="sticker-category-count">${moodFallbackItems.length}</span></div>`;
+                    frag.appendChild(moodHeading);
+                    moodFallbackItems.forEach((item) => {
                         const btn = createStickerGridButton(item, null);
                         if (btn) frag.appendChild(btn);
                     });
@@ -8539,6 +9272,7 @@
 
         // Initialize Theme & Persistent Session Engine
         initTheme();
+        rebuildMergedStickerPacks();
 
         // Check if user was previously logged in
         const savedUser = localStorage.getItem('saved_chat_user') || localStorage.getItem('active_chat_user');
@@ -8547,6 +9281,8 @@
         } else {
             DOM.chatScreen.classList.add('hidden');
             DOM.loginScreen.classList.remove('hidden');
+            // Warm local sticker packs & caches in background before login completes
+            loadBrowserZipPacks().catch(() => {});
         }
     </script>
 </body>
