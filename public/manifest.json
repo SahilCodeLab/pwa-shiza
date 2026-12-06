@@ -28,5 +28,39 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "share_target": {
+    "action": "./?share-pack=1",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "files": [
+        {
+          "name": "pack_files",
+          "accept": [
+            "image/*",
+            "video/webm",
+            "video/mp4",
+            "application/zip",
+            "application/x-zip-compressed",
+            "application/octet-stream"
+          ]
+        }
+      ]
+    }
+  },
+  "file_handlers": [
+    {
+      "action": "./?open-pack=1",
+      "accept": {
+        "application/zip": [".zip", ".wastickers"],
+        "application/x-tar": [".tar"],
+        "application/gzip": [".gz", ".tgz", ".tgs"],
+        "image/webp": [".webp"],
+        "image/gif": [".gif"]
+      }
+    }
   ]
 }

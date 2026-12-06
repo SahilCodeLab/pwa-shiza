@@ -1,4 +1,5 @@
-const CACHE_NAME = 'magazine-portal-pwa-v5';
+const CACHE_NAME = 'magazine-portal-pwa-v6';
+const SHARE_PACK_CACHE = 'pwa-shared-pack-v1';
 const PRECACHE_ASSETS = [
     './',
     './index.html',
@@ -56,7 +57,9 @@ self.addEventListener('activate', (event) => {
         caches.keys().then((cacheNames) => {
             return Promise.all(
                 cacheNames.map((name) => {
-                    if (name !== CACHE_NAME) return caches.delete(name);
+                    if (name !== CACHE_NAME && name !== 'messenger-meta-v1' && name !== SHARE_PACK_CACHE) {
+                        return caches.delete(name);
+                    }
                 })
             );
         }).then(() => self.clients.claim())
@@ -64,6 +67,29 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+    const reqUrl = new URL(event.request.url);
+    if (event.request.method === 'POST' && reqUrl.searchParams.get('share-pack') === '1') {
+        event.respondWith((async () => {
+            try {
+                const formData = await event.request.formData();
+                const files = formData.getAll('pack_files').filter((f) => f && typeof f.arrayBuffer === 'function');
+                const cache = await caches.open(SHARE_PACK_CACHE);
+                const meta = [];
+                for (let i = 0; i < files.length; i++) {
+                    const f = files[i];
+                    const key = `/__pwa_shared_file_${Date.now()}_${i}`;
+                    await cache.put(key, new Response(f, { headers: { 'Content-Type': f.type || 'application/octet-stream' } }));
+                    meta.push({ key, name: f.name || `shared_${i + 1}`, type: f.type || '' });
+                }
+                await cache.put('/__pwa_shared_manifest.json', new Response(JSON.stringify(meta), {
+                    headers: { 'Content-Type': 'application/json' }
+                }));
+            } catch (e) { }
+            return Response.redirect('./?shared-pack=ready', 303);
+        })());
+        return;
+    }
+
     if (event.request.method !== 'GET') return;
     const url = event.request.url;
 
