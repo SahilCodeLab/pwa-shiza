@@ -254,7 +254,7 @@
 
         .messages-area {
             flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
-            background-color: #ffffff; background-size: cover; background-position: center; overscroll-behavior: contain; scroll-behavior: smooth;
+            background-color: #ffffff; background-size: cover; background-position: center; overscroll-behavior: contain;
         }
         .chat-loading-placeholder {
             display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -271,7 +271,7 @@
         .load-more-btn { background: #f3f4f6; border: 1px solid #e5e7eb; color: #4ba2e8; font-size: 0.78rem; padding: 6px 14px; border-radius: 16px; cursor: pointer; font-weight: 600; }
         .load-more-btn:hover { background: #e5e7eb; }
 
-        .msg-wrapper { position: relative; display: flex; flex-direction: column; width: 100%; transition: transform 0.15s ease-out; touch-action: pan-y; }
+        .msg-wrapper { position: relative; display: flex; flex-direction: column; width: 100%; transition: transform 0.15s ease-out; touch-action: pan-y; contain: layout style; }
         .msg-wrapper.me { align-items: flex-end; }
         .msg-wrapper.other { align-items: flex-start; }
         .msg {
@@ -301,14 +301,12 @@
             -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
         }
         .msg.sticker-msg .msg-footer {
-            background: rgba(15, 23, 42, 0.58); color: #ffffff !important;
+            background: rgba(15, 23, 42, 0.74); color: #ffffff !important;
             padding: 2px 8px; border-radius: 9999px; width: fit-content; margin-left: auto; margin-top: 3px;
-            backdrop-filter: blur(4px);
         }
         .sticker-msg-img {
             width: 118px; height: 118px; object-fit: contain; display: block;
-            filter: drop-shadow(0 3px 8px rgba(15, 23, 42, 0.16));
-            animation: stickerPopIn 0.24s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: stickerPopIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none;
         }
         .sticker-lottie-host { overflow: hidden; }
@@ -326,7 +324,7 @@
         .ticks { display: inline-flex; align-items: center; justify-content: center; margin-left: 3px; vertical-align: middle; line-height: 1; user-select: none; transition: color 0.18s ease; }
         .ticks .tick-svg { display: inline-block; vertical-align: middle; }
         .ticks:not(.seen), .ticks.sent { color: rgba(255, 255, 255, 0.72) !important; }
-        .ticks.seen { color: #38bdf8 !important; filter: drop-shadow(0 1px 2px rgba(56, 189, 248, 0.45)); }
+        .ticks.seen { color: #38bdf8 !important; }
         .msg.me .ticks.seen { color: #38bdf8 !important; }
 
         .typing-bubble { display: inline-flex; align-items: center; gap: 5px; background: #f2f4f7; padding: 9px 15px; border-radius: 18px 18px 18px 6px; width: fit-content; margin-bottom: 6px; }
@@ -545,9 +543,20 @@
             background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 7px 6px;
             width: 100%; min-width: 0; min-height: 98px; height: 98px; box-sizing: border-box; overflow: hidden;
             display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-            cursor: pointer; transition: transform 0.12s ease, border-color 0.12s ease;
+            cursor: pointer; transition: transform 0.1s ease, border-color 0.1s ease; contain: layout style paint;
             position: relative; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
         }
+        .sticker-media-stage {
+            width: 64px; height: 64px; min-width: 64px; min-height: 64px; flex-shrink: 0;
+            position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
+        }
+        .sticker-vid-placeholder {
+            width: 44px; height: 44px; border-radius: 12px; background: #eff6ff; color: #2563eb;
+            display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: 800;
+            border: 1px solid #dbeafe; pointer-events: none;
+        }
+        .dark-mode .sticker-vid-placeholder { background: #1e293b; color: #60a5fa; border-color: #334155; }
+        .sticker-grid-sentinel { grid-column: 1 / -1; height: 18px; width: 100%; }
         .sticker-item-btn.tag-mode { border: 1.5px dashed #60a5fa; }
         .sticker-item-btn.tag-selected { border: 2px solid #2563eb; background: #eff6ff; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2); }
         .dark-mode .sticker-item-btn.tag-selected { background: rgba(37, 99, 235, 0.22); border-color: #60a5fa; }
@@ -557,7 +566,7 @@
         @media (max-width: 360px) {
             .sticker-grid { gap: 6px; padding: 8px; }
             .sticker-item-btn { padding: 6px 4px; min-height: 86px; height: 86px; }
-            .sticker-item-btn img, .sticker-item-btn video, .sticker-lottie-box { width: 54px; height: 54px; min-width: 54px; min-height: 54px; }
+            .sticker-item-btn img, .sticker-item-btn video, .sticker-lottie-box, .sticker-media-stage { width: 54px; height: 54px; min-width: 54px; min-height: 54px; }
         }
         .sticker-picker-panel.drag-over { outline: 2px dashed #2563eb; outline-offset: -4px; background: #eff6ff; }
         .dark-mode .sticker-picker-panel.drag-over { background: #1e293b; }
@@ -4383,7 +4392,7 @@
                     stkVid.loop = true;
                     stkVid.muted = true;
                     stkVid.playsInline = true;
-                    stkVid.preload = 'auto';
+                    stkVid.preload = 'metadata';
                     stkVid.className = 'sticker-msg-img';
                     stkVid.onerror = () => {
                         p.innerHTML = '';
@@ -4393,6 +4402,7 @@
                         p.appendChild(expPill);
                     };
                     p.appendChild(stkVid);
+                    if (typeof observeChatVideoAutoPause === 'function') observeChatVideoAutoPause(stkVid);
                 } else if (msg.stickerKind === 'tgs' || /\.tgs(\?|$)/i.test(msg.text)) {
                     const lottieHost = document.createElement('div');
                     lottieHost.className = 'sticker-msg-img sticker-lottie-host';
@@ -4409,7 +4419,7 @@
                     stkImg.src = resolvedStkUrl;
                     stkImg.alt = msg.stickerLabel || 'Sticker';
                     stkImg.className = 'sticker-msg-img';
-                    stkImg.loading = 'eager';
+                    stkImg.loading = 'lazy';
                     stkImg.decoding = 'async';
                     stkImg.onerror = () => {
                         if (stkImg.src !== msg.text) {
@@ -4768,10 +4778,19 @@
             DOM.micOrSendBtn.classList.toggle('send-active', has);
         }
 
+        let emojiSuggestDebounceTimer = null;
+        function scheduleEmojiStickerSuggestions(delayMs = 90) {
+            if (emojiSuggestDebounceTimer) clearTimeout(emojiSuggestDebounceTimer);
+            emojiSuggestDebounceTimer = setTimeout(() => {
+                emojiSuggestDebounceTimer = null;
+                updateEmojiStickerSuggestions();
+            }, delayMs);
+        }
+
         const handleLiveMessageInput = () => {
             DOM.messageInput.style.height = 'auto'; DOM.messageInput.style.height = DOM.messageInput.scrollHeight + 'px';
             toggleSendBtnState();
-            updateEmojiStickerSuggestions();
+            scheduleEmojiStickerSuggestions(90);
         };
 
         DOM.messageInput.addEventListener('input', () => {
@@ -4781,7 +4800,6 @@
             clearTimeout(typingTimeout); typingTimeout = setTimeout(() => setTyping(false), 1500);
         });
         DOM.messageInput.addEventListener('compositionend', handleLiveMessageInput);
-        DOM.messageInput.addEventListener('keyup', updateEmojiStickerSuggestions);
 
         async function setTyping(isTyping) {
             if (currentUser) {
@@ -4962,9 +4980,10 @@
                 const resolvedIncUrl = remoteBlobUrlCache.get(msg.text) || msg.text;
                 if (msg.stickerKind === 'video' || /\.(webm|mp4)(\?|$)/i.test(msg.text || '')) {
                     const stkVid = document.createElement('video');
-                    stkVid.src = resolvedIncUrl; stkVid.autoplay = true; stkVid.loop = true; stkVid.muted = true; stkVid.playsInline = true; stkVid.preload = 'auto';
+                    stkVid.src = resolvedIncUrl; stkVid.autoplay = true; stkVid.loop = true; stkVid.muted = true; stkVid.playsInline = true; stkVid.preload = 'metadata';
                     stkVid.className = 'sticker-msg-img';
                     p.appendChild(stkVid);
+                    if (typeof observeChatVideoAutoPause === 'function') observeChatVideoAutoPause(stkVid);
                 } else if (msg.stickerKind === 'tgs' || /\.tgs(\?|$)/i.test(msg.text || '')) {
                     const lottieHost = document.createElement('div');
                     lottieHost.className = 'sticker-msg-img sticker-lottie-host';
@@ -4973,7 +4992,7 @@
                 } else {
                     const stkImg = document.createElement('img');
                     stkImg.src = resolvedIncUrl; stkImg.alt = msg.stickerLabel || 'Sticker';
-                    stkImg.className = 'sticker-msg-img'; stkImg.loading = 'eager'; stkImg.decoding = 'async';
+                    stkImg.className = 'sticker-msg-img'; stkImg.loading = 'lazy'; stkImg.decoding = 'async';
                     stkImg.onerror = () => { if (stkImg.src !== msg.text) stkImg.src = msg.text; };
                     p.appendChild(stkImg);
                 }
@@ -5319,12 +5338,16 @@
         const SYNCED_PACKS_LOCAL_CACHE_KEY = 'cached_synced_sticker_packs_v1';
         const RECENT_CHAT_STICKERS_CACHE_KEY = 'cached_recent_chat_stickers_v1';
         const STICKER_ASSETS_CACHE_NAME = 'sticker-assets-cache-v1';
+        const STICKER_THUMB_CACHE_NAME = 'sticker-vid-thumbs-v1';
         const PWA_SHARE_CACHE_NAME = 'pwa-shared-pack-v1';
         const TEMP_STICKER_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours temporary lifetime
         const TEMP_STICKER_MAX_FILES = 40; // Keep max 40 sent/received temp stickers in storage
         const MAX_CHAT_STICKER_MESSAGES = 40; // Rolling cap on sent + received sticker messages in chat DB
         const MAX_BROWSER_ZIP_PACKS = 15;
         const MAX_ITEMS_PER_ZIP_PACK = 200;
+        const STICKER_BATCH_SIZE = 24;
+        const MAX_GRID_LIVE_VIDEOS = 3;
+        const MAX_GRID_LOTTIE_ANIMS = 8;
 
         let localIdbPacks = [];
         let syncedStickerPacksMap = {};
@@ -5348,12 +5371,18 @@
         const remoteBlobUrlCache = new Map();
         const tgsJsonCache = new Map();
         const videoPosterCache = new Map();
-        const preloadedImageUrls = new Set();
-        let preloadInFlight = false;
-        let preloadQueued = false;
         let gridLottieObserver = null;
         let gridVideoObserver = null;
+        let gridBatchObserver = null;
+        let chatVideoObserver = null;
         let activeGridLottieAnims = [];
+        let visibleGridVideoStages = new Set();
+        let activeGridLiveStages = new Set();
+        let gridVideoPromoteTimer = null;
+        let thumbQueue = [];
+        let thumbQueueQueuedSet = new Set();
+        let isExtractingThumb = false;
+        let lastMergedPackSignature = '';
 
         function openZipPacksDB() {
             return new Promise((resolve, reject) => {
@@ -5445,7 +5474,46 @@
             });
         }
 
+        function observeChatVideoAutoPause(vidEl) {
+            if (!vidEl || typeof IntersectionObserver === 'undefined' || !DOM.messagesArea) return;
+            if (!chatVideoObserver) {
+                chatVideoObserver = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        const v = entry.target;
+                        if (entry.isIntersecting) {
+                            v.play().catch(() => {});
+                        } else {
+                            try { v.pause(); } catch (e) { }
+                        }
+                    });
+                }, { root: DOM.messagesArea, rootMargin: '140px' });
+            }
+            chatVideoObserver.observe(vidEl);
+        }
+
+        function deactivateLiveVideoStage(stage) {
+            if (!stage) return;
+            activeGridLiveStages.delete(stage);
+            const liveVid = stage.querySelector('video.sticker-live-vid');
+            if (liveVid) {
+                try { liveVid.pause(); liveVid.removeAttribute('src'); liveVid.load(); } catch (e) { }
+                liveVid.remove();
+            }
+            const imgEl = stage.querySelector('img.sticker-vid-thumb');
+            const ph = stage.querySelector('.sticker-vid-placeholder');
+            if (imgEl && imgEl.src) {
+                imgEl.style.display = 'block';
+                if (ph) ph.style.display = 'none';
+            } else if (ph) {
+                ph.style.display = 'flex';
+            }
+        }
+
         function cleanupGridLottieAnims() {
+            if (gridVideoPromoteTimer) {
+                clearTimeout(gridVideoPromoteTimer);
+                gridVideoPromoteTimer = null;
+            }
             if (gridLottieObserver) {
                 try { gridLottieObserver.disconnect(); } catch (e) { }
                 gridLottieObserver = null;
@@ -5454,6 +5522,15 @@
                 try { gridVideoObserver.disconnect(); } catch (e) { }
                 gridVideoObserver = null;
             }
+            if (gridBatchObserver) {
+                try { gridBatchObserver.disconnect(); } catch (e) { }
+                gridBatchObserver = null;
+            }
+            activeGridLiveStages.forEach((stage) => deactivateLiveVideoStage(stage));
+            activeGridLiveStages.clear();
+            visibleGridVideoStages.clear();
+            thumbQueue = [];
+            thumbQueueQueuedSet.clear();
             if (DOM.stickerGrid) {
                 DOM.stickerGrid.querySelectorAll('video').forEach((v) => {
                     try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) { }
@@ -5465,64 +5542,217 @@
             activeGridLottieAnims = [];
         }
 
-        function mountGridVideoPreview(vid, item) {
-            if (!vid || !item) return;
-            const rawUrl = item.url || '';
-            const resolveVideoSrc = () => getPackItemDisplayUrl(item) || rawUrl;
-            const cacheKey = rawUrl || item.id || '';
-            if (cacheKey && videoPosterCache.has(cacheKey)) {
-                vid.poster = videoPosterCache.get(cacheKey);
-            }
-            const activate = () => {
-                const src = resolveVideoSrc();
-                if (!src) return;
-                if (vid.dataset.activeSrc !== src) {
-                    vid.dataset.activeSrc = src;
-                    vid.src = src;
-                }
-                vid.play().catch(() => {});
-            };
-            vid.addEventListener('loadeddata', () => {
-                if (!cacheKey || videoPosterCache.has(cacheKey)) return;
-                try {
-                    const w = Math.min(96, vid.videoWidth || 64);
-                    const h = Math.min(96, vid.videoHeight || 64);
-                    if (w > 0 && h > 0) {
-                        const c = document.createElement('canvas');
-                        c.width = w; c.height = h;
-                        c.getContext('2d').drawImage(vid, 0, 0, w, h);
-                        const posterUrl = c.toDataURL('image/webp', 0.68);
-                        if (posterUrl && posterUrl.length > 64) {
-                            videoPosterCache.set(cacheKey, posterUrl);
-                            vid.poster = posterUrl;
-                        }
+        function getThumbCacheRequestUrl(cacheKey) {
+            return 'https://vid-thumb.local/' + encodeURIComponent(String(cacheKey || ''));
+        }
+
+        async function readCachedVideoPoster(cacheKey) {
+            if (!cacheKey) return null;
+            if (videoPosterCache.has(cacheKey)) return videoPosterCache.get(cacheKey);
+            if (typeof caches === 'undefined') return null;
+            try {
+                const cache = await caches.open(STICKER_THUMB_CACHE_NAME);
+                const res = await cache.match(getThumbCacheRequestUrl(cacheKey));
+                if (res && res.ok) {
+                    const dataUrl = await res.text();
+                    if (dataUrl && dataUrl.startsWith('data:image/')) {
+                        videoPosterCache.set(cacheKey, dataUrl);
+                        return dataUrl;
                     }
-                } catch (e) { }
-            }, { once: true });
+                }
+            } catch (e) { }
+            return null;
+        }
+
+        async function writeCachedVideoPoster(cacheKey, dataUrl) {
+            if (!cacheKey || !dataUrl) return;
+            videoPosterCache.set(cacheKey, dataUrl);
+            if (typeof caches === 'undefined') return;
+            try {
+                const cache = await caches.open(STICKER_THUMB_CACHE_NAME);
+                await cache.put(getThumbCacheRequestUrl(cacheKey), new Response(dataUrl, {
+                    headers: { 'Content-Type': 'text/plain' }
+                }));
+            } catch (e) { }
+        }
+
+        function applyPosterToStage(stage, posterUrl) {
+            if (!stage || !posterUrl) return;
+            let imgEl = stage.querySelector('img.sticker-vid-thumb');
+            if (!imgEl) {
+                imgEl = document.createElement('img');
+                imgEl.className = 'sticker-vid-thumb';
+                imgEl.alt = 'Video Sticker';
+                imgEl.decoding = 'async';
+                stage.insertBefore(imgEl, stage.firstChild);
+            }
+            imgEl.src = posterUrl;
+            const liveVid = stage.querySelector('video.sticker-live-vid');
+            imgEl.style.display = liveVid ? 'none' : 'block';
+            const ph = stage.querySelector('.sticker-vid-placeholder');
+            if (ph) ph.style.display = 'none';
+        }
+
+        function extractSingleVideoFrame(src) {
+            return new Promise((resolve) => {
+                if (!src) { resolve(null); return; }
+                const v = document.createElement('video');
+                v.muted = true;
+                v.playsInline = true;
+                v.preload = 'auto';
+                if (!src.startsWith('blob:') && !src.startsWith('data:')) {
+                    v.crossOrigin = 'anonymous';
+                }
+                let settled = false;
+                const done = (result) => {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) { }
+                    resolve(result);
+                };
+                const timer = setTimeout(() => done(null), 2200);
+                v.addEventListener('loadeddata', () => {
+                    try {
+                        const w = Math.min(84, v.videoWidth || 64);
+                        const h = Math.min(84, v.videoHeight || 64);
+                        if (w > 0 && h > 0) {
+                            const c = document.createElement('canvas');
+                            c.width = w; c.height = h;
+                            c.getContext('2d').drawImage(v, 0, 0, w, h);
+                            const out = c.toDataURL('image/webp', 0.65);
+                            if (out && out.length > 64) { done(out); return; }
+                        }
+                    } catch (e) { }
+                    done(null);
+                }, { once: true });
+                v.addEventListener('error', () => done(null), { once: true });
+                v.src = src;
+            });
+        }
+
+        async function processThumbQueue() {
+            if (isExtractingThumb) return;
+            isExtractingThumb = true;
+            try {
+                while (thumbQueue.length > 0 && DOM.stickerPickerPanel && !DOM.stickerPickerPanel.classList.contains('hidden')) {
+                    const job = thumbQueue.shift();
+                    if (!job) continue;
+                    thumbQueueQueuedSet.delete(job.cacheKey);
+                    if (!job.stage || !job.stage.isConnected) continue;
+                    if (videoPosterCache.has(job.cacheKey)) {
+                        applyPosterToStage(job.stage, videoPosterCache.get(job.cacheKey));
+                        continue;
+                    }
+                    const persisted = await readCachedVideoPoster(job.cacheKey);
+                    if (persisted) {
+                        if (job.stage.isConnected) applyPosterToStage(job.stage, persisted);
+                        continue;
+                    }
+                    const src = getPackItemDisplayUrl(job.item);
+                    if (!src) continue;
+                    const generated = await extractSingleVideoFrame(src);
+                    if (generated) {
+                        await writeCachedVideoPoster(job.cacheKey, generated);
+                        if (job.stage.isConnected) applyPosterToStage(job.stage, generated);
+                    }
+                }
+            } finally {
+                isExtractingThumb = false;
+            }
+        }
+
+        function enqueueVideoThumb(stage, item, cacheKey) {
+            if (!stage || !cacheKey || videoPosterCache.has(cacheKey)) return;
+            if (thumbQueueQueuedSet.has(cacheKey)) return;
+            thumbQueueQueuedSet.add(cacheKey);
+            thumbQueue.push({ stage, item, cacheKey });
+            if (!isExtractingThumb) processThumbQueue();
+        }
+
+        function scheduleGridVideoPromote(delayMs = 150) {
+            if (gridVideoPromoteTimer) clearTimeout(gridVideoPromoteTimer);
+            gridVideoPromoteTimer = setTimeout(() => {
+                gridVideoPromoteTimer = null;
+                if (!DOM.stickerPickerPanel || DOM.stickerPickerPanel.classList.contains('hidden')) return;
+                // Trim invisible stages first
+                Array.from(activeGridLiveStages).forEach((st) => {
+                    if (!visibleGridVideoStages.has(st) || !st.isConnected) {
+                        deactivateLiveVideoStage(st);
+                    }
+                });
+                // Promote at most MAX_GRID_LIVE_VIDEOS visible stages so mobile hardware MediaCodec never chokes
+                const candidates = Array.from(visibleGridVideoStages).filter((st) => st && st.isConnected);
+                for (let i = 0; i < candidates.length && activeGridLiveStages.size < MAX_GRID_LIVE_VIDEOS; i++) {
+                    const st = candidates[i];
+                    if (activeGridLiveStages.has(st)) continue;
+                    const item = st._videoItem;
+                    const src = item ? getPackItemDisplayUrl(item) : '';
+                    if (!src) continue;
+                    const vid = document.createElement('video');
+                    vid.className = 'sticker-live-vid';
+                    vid.autoplay = true;
+                    vid.loop = true;
+                    vid.muted = true;
+                    vid.playsInline = true;
+                    vid.preload = 'metadata';
+                    vid.src = src;
+                    vid.addEventListener('playing', () => {
+                        const imgEl = st.querySelector('img.sticker-vid-thumb');
+                        const ph = st.querySelector('.sticker-vid-placeholder');
+                        if (imgEl) imgEl.style.display = 'none';
+                        if (ph) ph.style.display = 'none';
+                    }, { once: true });
+                    st.appendChild(vid);
+                    vid.play().catch(() => {});
+                    activeGridLiveStages.add(st);
+                }
+            }, delayMs);
+        }
+
+        function mountGridVideoPreview(stage, item) {
+            if (!stage || !item) return;
+            const rawUrl = item.url || '';
+            const cacheKey = rawUrl || item.id || '';
+            stage._videoItem = item;
+            stage._thumbCacheKey = cacheKey;
+
+            const cachedPoster = cacheKey ? videoPosterCache.get(cacheKey) : null;
+            if (cachedPoster) {
+                applyPosterToStage(stage, cachedPoster);
+            } else {
+                const ph = document.createElement('div');
+                ph.className = 'sticker-vid-placeholder';
+                ph.textContent = '▶';
+                stage.appendChild(ph);
+                if (cacheKey) {
+                    readCachedVideoPoster(cacheKey).then((saved) => {
+                        if (saved && stage.isConnected) applyPosterToStage(stage, saved);
+                    }).catch(() => {});
+                }
+            }
 
             if (typeof IntersectionObserver !== 'undefined' && DOM.stickerGrid) {
                 if (!gridVideoObserver) {
                     gridVideoObserver = new IntersectionObserver((entries) => {
                         entries.forEach((entry) => {
-                            const targetVid = entry.target;
+                            const targetStage = entry.target;
                             if (entry.isIntersecting) {
-                                if (targetVid._activateVideo) targetVid._activateVideo();
+                                visibleGridVideoStages.add(targetStage);
+                                if (targetStage._thumbCacheKey && !videoPosterCache.has(targetStage._thumbCacheKey)) {
+                                    enqueueVideoThumb(targetStage, targetStage._videoItem, targetStage._thumbCacheKey);
+                                }
                             } else {
-                                try { targetVid.pause(); } catch (e) { }
-                                // Keep hardware video decoders below mobile Chrome cap (~16)
-                                if (DOM.stickerGrid && DOM.stickerGrid.querySelectorAll('video[src]').length > 16) {
-                                    targetVid.dataset.activeSrc = '';
-                                    targetVid.removeAttribute('src');
-                                    try { targetVid.load(); } catch (e) { }
+                                visibleGridVideoStages.delete(targetStage);
+                                if (activeGridLiveStages.has(targetStage)) {
+                                    deactivateLiveVideoStage(targetStage);
                                 }
                             }
                         });
-                    }, { root: DOM.stickerGrid, rootMargin: '110px' });
+                        scheduleGridVideoPromote(150);
+                    }, { root: DOM.stickerGrid, rootMargin: '60px' });
                 }
-                vid._activateVideo = activate;
-                gridVideoObserver.observe(vid);
-            } else {
-                activate();
+                gridVideoObserver.observe(stage);
             }
         }
 
@@ -5574,9 +5804,18 @@
 
         function mountGridTgsPreview(container, item, immediate = false) {
             if (!container || !item || (!item.blob && !item.url)) return;
-            const isPredecoded = Boolean(tgsJsonCache.has(item.id) || (item.url && tgsJsonCache.has(item.url)));
             const loadAndPlay = async () => {
-                if (container.dataset.mounted === '1') return;
+                if (container.dataset.mounted === '1') {
+                    if (container._lottieAnim) try { container._lottieAnim.play(); } catch (e) { }
+                    return;
+                }
+                if (activeGridLottieAnims.length >= MAX_GRID_LOTTIE_ANIMS) {
+                    const oldest = activeGridLottieAnims.shift();
+                    if (oldest) {
+                        if (oldest._hostContainer) oldest._hostContainer.dataset.mounted = '';
+                        try { oldest.destroy(); } catch (e) { }
+                    }
+                }
                 container.dataset.mounted = '1';
                 try {
                     const lottie = await getLottie();
@@ -5617,20 +5856,24 @@
                         autoplay: true,
                         animationData: data
                     });
+                    anim._hostContainer = container;
+                    container._lottieAnim = anim;
                     activeGridLottieAnims.push(anim);
                 } catch (e) {
                     container.textContent = '✨';
                 }
             };
-            if (!immediate && !isPredecoded && typeof IntersectionObserver !== 'undefined') {
+            if (!immediate && typeof IntersectionObserver !== 'undefined' && DOM.stickerGrid) {
                 if (!gridLottieObserver) {
                     gridLottieObserver = new IntersectionObserver((entries) => {
                         entries.forEach((entry) => {
-                            if (entry.isIntersecting && entry.target._onVisible) {
-                                entry.target._onVisible();
+                            if (entry.isIntersecting) {
+                                if (entry.target._onVisible) entry.target._onVisible();
+                            } else if (entry.target._lottieAnim) {
+                                try { entry.target._lottieAnim.pause(); } catch (e) { }
                             }
                         });
-                    }, { root: DOM.stickerGrid, rootMargin: '220px' });
+                    }, { root: DOM.stickerGrid, rootMargin: '80px' });
                 }
                 container._onVisible = loadAndPlay;
                 gridLottieObserver.observe(container);
@@ -5639,112 +5882,9 @@
             }
         }
 
-        async function preloadSingleStickerItem(item, assetCache) {
-            if (!item) return;
-            try {
-                if (item.isTgs) {
-                    if (item.blob && !tgsJsonCache.has(item.id)) {
-                        const data = await decodeTgsJsonFromBlob(item.blob, item.id);
-                        if (item.url && data) tgsJsonCache.set(item.url, data);
-                    } else if (item.url && !tgsJsonCache.has(item.url)) {
-                        let blob = null;
-                        if (assetCache) {
-                            const cachedRes = await assetCache.match(item.url);
-                            if (cachedRes && cachedRes.ok) blob = await cachedRes.blob();
-                        }
-                        if (!blob) {
-                            const res = await fetch(item.url);
-                            if (res.ok) {
-                                if (assetCache) assetCache.put(item.url, res.clone()).catch(() => {});
-                                blob = await res.blob();
-                            }
-                        }
-                        if (blob) {
-                            const data = await decodeTgsJsonFromBlob(blob, item.url);
-                            if (item.id && data) tgsJsonCache.set(item.id, data);
-                        }
-                    }
-                    return;
-                }
-
-                if (item.blob) {
-                    const localUrl = getCachedBlobUrl(item);
-                    if (localUrl && !item.isVideo && !preloadedImageUrls.has(localUrl)) {
-                        preloadedImageUrls.add(localUrl);
-                        const img = new Image();
-                        img.decoding = 'async';
-                        img.src = localUrl;
-                    }
-                    return;
-                }
-
-                if (item.url) {
-                    let displayUrl = remoteBlobUrlCache.get(item.url);
-                    if (!displayUrl) {
-                        let blob = null;
-                        if (assetCache) {
-                            const cachedRes = await assetCache.match(item.url);
-                            if (cachedRes && cachedRes.ok) blob = await cachedRes.blob();
-                        }
-                        if (!blob) {
-                            const res = await fetch(item.url);
-                            if (res.ok) {
-                                if (assetCache) assetCache.put(item.url, res.clone()).catch(() => {});
-                                blob = await res.blob();
-                            }
-                        }
-                        if (blob) {
-                            displayUrl = URL.createObjectURL(blob);
-                            remoteBlobUrlCache.set(item.url, displayUrl);
-                        } else {
-                            displayUrl = item.url;
-                        }
-                    }
-                    if (!item.isVideo && displayUrl && !preloadedImageUrls.has(displayUrl)) {
-                        preloadedImageUrls.add(displayUrl);
-                        const img = new Image();
-                        img.decoding = 'async';
-                        img.src = displayUrl;
-                    }
-                }
-            } catch (e) { }
-        }
-
-        async function preloadAllStickers() {
-            if (preloadInFlight) {
-                preloadQueued = true;
-                return;
-            }
-            preloadInFlight = true;
-            try {
-                const allItems = getAllAvailableStickersList();
-                if (allItems.length === 0) return;
-                if (allItems.some((it) => it.isTgs)) {
-                    getLottie().catch(() => {});
-                }
-                const assetCache = typeof caches !== 'undefined'
-                    ? await caches.open(STICKER_ASSETS_CACHE_NAME).catch(() => null)
-                    : null;
-
-                // Prioritize static/TGS/GIF images first so they appear instantly, then warm video assets
-                const primaryItems = allItems.filter((it) => !it.isVideo);
-                const videoItems = allItems.filter((it) => it.isVideo);
-
-                for (let i = 0; i < primaryItems.length; i += 6) {
-                    const batch = primaryItems.slice(i, i + 6);
-                    await Promise.all(batch.map((item) => preloadSingleStickerItem(item, assetCache)));
-                }
-                for (let i = 0; i < videoItems.length; i += 4) {
-                    const batch = videoItems.slice(i, i + 4);
-                    await Promise.all(batch.map((item) => preloadSingleStickerItem(item, assetCache)));
-                }
-            } finally {
-                preloadInFlight = false;
-                if (preloadQueued) {
-                    preloadQueued = false;
-                    preloadAllStickers();
-                }
-            }
+        function preloadAllStickers() {
+            // Intentionally lightweight: stickers & video thumbnails now load lazily & on-demand per visible batch
+            // to keep initial load, chat scrolling, and sticker picker opening instant with minimal RAM/network overhead.
         }
 
         const QUICK_TAG_EMOJIS = ['❤️', '😍', '😘', '🥰', '😂', '🤣', '😊', '😭', '😢', '🥺', '😡', '🤬', '😤', '🤗', '😴', '🥳', '👍', '🙏', '🔥', '😎', '💔', '👋', '🤔', '😱'];
@@ -5920,7 +6060,7 @@
             return moodHits;
         }
 
-        function rebuildMergedStickerPacks() {
+        function rebuildMergedStickerPacks(forceRefresh = false) {
             const mergedMap = new Map();
 
             (localIdbPacks || []).forEach((lp) => {
@@ -5988,11 +6128,14 @@
                 activeStickerTab = 'all_stickers';
             }
 
-            if (DOM.stickerPickerPanel && !DOM.stickerPickerPanel.classList.contains('hidden')) {
+            const nextSig = browserZipPacks.map((p) => `${p.id}:${p.name}:${(p.items || []).length}`).join('|');
+            const changedPacks = nextSig !== lastMergedPackSignature;
+            lastMergedPackSignature = nextSig;
+
+            if ((forceRefresh || changedPacks) && DOM.stickerPickerPanel && !DOM.stickerPickerPanel.classList.contains('hidden')) {
                 renderStickerTabsAndGrid();
             }
             updateEmojiStickerSuggestions();
-            preloadAllStickers();
         }
 
         function recordRecentChatStickersFromMessages(msgList) {
@@ -6030,7 +6173,6 @@
             if (changed) {
                 savedRecentChatStickers = Array.from(mapByUrl.values()).slice(-60);
                 try { localStorage.setItem(RECENT_CHAT_STICKERS_CACHE_KEY, JSON.stringify(savedRecentChatStickers)); } catch (e) { }
-                preloadAllStickers();
             }
         }
 
@@ -6236,7 +6378,7 @@
             });
 
             return {
-                items: [...exactHits, ...relatedHits, ...moodHits].slice(0, 24),
+                items: [...exactHits, ...relatedHits, ...moodHits].slice(0, 12),
                 hasCustomHits: exactHits.length > 0 || relatedHits.length > 0
             };
         }
@@ -6286,7 +6428,7 @@
                 }
             }
 
-            rebuildMergedStickerPacks();
+            rebuildMergedStickerPacks(true);
         }
 
         async function toggleEmojiOnItem(packId, itemId, emojiChar) {
@@ -6384,6 +6526,7 @@
 
             const gridEl = document.createElement('div');
             gridEl.className = 'suggest-grid';
+            let suggestLiveVideoCount = 0;
 
             items.forEach((item) => {
                 const btn = document.createElement('button');
@@ -6400,9 +6543,18 @@
                     const url = getPackItemDisplayUrl(item);
                     if (!url) return;
                     if (item.isVideo) {
-                        btn.innerHTML = `<video src="${url}" autoplay loop muted playsinline preload="auto" style="width:58px;height:58px;max-width:100%;object-fit:contain;pointer-events:none;"></video>`;
+                        const cacheKey = item.url || item.id || '';
+                        const cachedPoster = cacheKey ? videoPosterCache.get(cacheKey) : null;
+                        if (suggestLiveVideoCount < 3) {
+                            suggestLiveVideoCount++;
+                            btn.innerHTML = `<video src="${url}" autoplay loop muted playsinline preload="metadata" style="width:58px;height:58px;max-width:100%;object-fit:contain;pointer-events:none;"></video>`;
+                        } else if (cachedPoster) {
+                            btn.innerHTML = `<img src="${cachedPoster}" alt="${escapeHtmlStr(item.label || 'Sticker')}" decoding="async">`;
+                        } else {
+                            btn.innerHTML = `<div class="sticker-vid-placeholder" style="width:44px;height:44px;">▶</div>`;
+                        }
                     } else {
-                        btn.innerHTML = `<img src="${url}" alt="${escapeHtmlStr(item.label || 'Sticker')}" loading="eager" decoding="async">`;
+                        btn.innerHTML = `<img src="${url}" alt="${escapeHtmlStr(item.label || 'Sticker')}" loading="lazy" decoding="async">`;
                     }
                 }
 
@@ -7702,19 +7854,15 @@
                 const url = getPackItemDisplayUrl(item);
                 if (!url) return null;
                 if (item.isVideo) {
-                    const vid = document.createElement('video');
-                    vid.autoplay = true;
-                    vid.loop = true;
-                    vid.muted = true;
-                    vid.playsInline = true;
-                    vid.preload = 'metadata';
-                    btn.appendChild(vid);
-                    mountGridVideoPreview(vid, item);
+                    const stage = document.createElement('div');
+                    stage.className = 'sticker-media-stage';
+                    btn.appendChild(stage);
+                    mountGridVideoPreview(stage, item);
                 } else {
                     const img = document.createElement('img');
                     img.src = url;
                     img.alt = item.label || 'Sticker';
-                    img.loading = 'eager';
+                    img.loading = 'lazy';
                     img.decoding = 'async';
                     btn.appendChild(img);
                 }
@@ -8039,7 +8187,54 @@
                 return;
             }
 
-            const frag = document.createDocumentFragment();
+            const gridEntries = [];
+
+            const makePackHeading = (pack, count) => {
+                const heading = document.createElement('div');
+                heading.className = 'sticker-category-heading';
+
+                const titleWrap = document.createElement('div');
+                titleWrap.className = 'sticker-category-title';
+                const titleText = document.createElement('span');
+                titleText.style.cssText = 'overflow:hidden; text-overflow:ellipsis; white-space:nowrap;';
+                titleText.textContent = `📁 ${pack.name}`;
+                const countPill = document.createElement('span');
+                countPill.className = 'sticker-category-count';
+                countPill.textContent = String(count);
+                titleWrap.appendChild(titleText);
+                titleWrap.appendChild(countPill);
+
+                const actsWrap = document.createElement('div');
+                actsWrap.className = 'sticker-category-actions';
+
+                const renBtn = document.createElement('button');
+                renBtn.type = 'button';
+                renBtn.className = 'sticker-cat-action-btn';
+                renBtn.textContent = '✏️';
+                renBtn.title = `Rename ${pack.name}`;
+                renBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    renamingPackId = renamingPackId === pack.id ? null : pack.id;
+                    renderPackRenameBar();
+                };
+                actsWrap.appendChild(renBtn);
+
+                const openCatBtn = document.createElement('button');
+                openCatBtn.type = 'button';
+                openCatBtn.className = 'sticker-cat-action-btn';
+                openCatBtn.textContent = 'Open →';
+                openCatBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    activeStickerTab = pack.id;
+                    renamingPackId = null;
+                    renderStickerTabsAndGrid();
+                };
+                actsWrap.appendChild(openCatBtn);
+
+                heading.appendChild(titleWrap);
+                heading.appendChild(actsWrap);
+                return heading;
+            };
 
             if (isAllView) {
                 const renderedIds = new Set();
@@ -8049,88 +8244,103 @@
                         .filter((item) => activeKindFilter === 'all' || item.kind === activeKindFilter);
                     if (packItems.length === 0) return;
 
-                    const heading = document.createElement('div');
-                    heading.className = 'sticker-category-heading';
-
-                    const titleWrap = document.createElement('div');
-                    titleWrap.className = 'sticker-category-title';
-                    const titleText = document.createElement('span');
-                    titleText.style.cssText = 'overflow:hidden; text-overflow:ellipsis; white-space:nowrap;';
-                    titleText.textContent = `📁 ${pack.name}`;
-                    const countPill = document.createElement('span');
-                    countPill.className = 'sticker-category-count';
-                    countPill.textContent = String(packItems.length);
-                    titleWrap.appendChild(titleText);
-                    titleWrap.appendChild(countPill);
-
-                    const actsWrap = document.createElement('div');
-                    actsWrap.className = 'sticker-category-actions';
-
-                    const renBtn = document.createElement('button');
-                    renBtn.type = 'button';
-                    renBtn.className = 'sticker-cat-action-btn';
-                    renBtn.textContent = '✏️';
-                    renBtn.title = `Rename ${pack.name}`;
-                    renBtn.onclick = (e) => {
-                        e.stopPropagation();
-                        renamingPackId = renamingPackId === pack.id ? null : pack.id;
-                        renderPackRenameBar();
-                    };
-                    actsWrap.appendChild(renBtn);
-
-                    const openCatBtn = document.createElement('button');
-                    openCatBtn.type = 'button';
-                    openCatBtn.className = 'sticker-cat-action-btn';
-                    openCatBtn.textContent = 'Open →';
-                    openCatBtn.onclick = (e) => {
-                        e.stopPropagation();
-                        activeStickerTab = pack.id;
-                        renamingPackId = null;
-                        renderStickerTabsAndGrid();
-                    };
-                    actsWrap.appendChild(openCatBtn);
-
-                    heading.appendChild(titleWrap);
-                    heading.appendChild(actsWrap);
-                    frag.appendChild(heading);
-
+                    gridEntries.push({ type: 'node', build: () => makePackHeading(pack, packItems.length) });
                     packItems.forEach((item) => {
                         renderedIds.add(item.id);
-                        const btn = createStickerGridButton(item, pack);
-                        if (btn) frag.appendChild(btn);
+                        gridEntries.push({ type: 'item', item, pack });
                     });
                 });
 
                 const recentOnlyItems = filteredItems.filter((item) => !item._packId && !item.isBuiltinMood && !renderedIds.has(item.id));
                 if (recentOnlyItems.length > 0) {
-                    const recentHeading = document.createElement('div');
-                    recentHeading.className = 'sticker-category-heading';
-                    recentHeading.innerHTML = `<div class="sticker-category-title"><span>🕒 Recent Chat Stickers</span><span class="sticker-category-count">${recentOnlyItems.length}</span></div>`;
-                    frag.appendChild(recentHeading);
-                    recentOnlyItems.forEach((item) => {
-                        const btn = createStickerGridButton(item, null);
-                        if (btn) frag.appendChild(btn);
+                    gridEntries.push({
+                        type: 'node',
+                        build: () => {
+                            const h = document.createElement('div');
+                            h.className = 'sticker-category-heading';
+                            h.innerHTML = `<div class="sticker-category-title"><span>🕒 Recent Chat Stickers</span><span class="sticker-category-count">${recentOnlyItems.length}</span></div>`;
+                            return h;
+                        }
                     });
+                    recentOnlyItems.forEach((item) => gridEntries.push({ type: 'item', item, pack: null }));
                 }
                 const moodFallbackItems = filteredItems.filter((item) => item.isBuiltinMood && !renderedIds.has(item.id));
                 if (moodFallbackItems.length > 0) {
-                    const moodHeading = document.createElement('div');
-                    moodHeading.className = 'sticker-category-heading';
-                    moodHeading.innerHTML = `<div class="sticker-category-title"><span>😊 Mood Stickers</span><span class="sticker-category-count">${moodFallbackItems.length}</span></div>`;
-                    frag.appendChild(moodHeading);
-                    moodFallbackItems.forEach((item) => {
-                        const btn = createStickerGridButton(item, null);
-                        if (btn) frag.appendChild(btn);
+                    gridEntries.push({
+                        type: 'node',
+                        build: () => {
+                            const h = document.createElement('div');
+                            h.className = 'sticker-category-heading';
+                            h.innerHTML = `<div class="sticker-category-title"><span>😊 Mood Stickers</span><span class="sticker-category-count">${moodFallbackItems.length}</span></div>`;
+                            return h;
+                        }
                     });
+                    moodFallbackItems.forEach((item) => gridEntries.push({ type: 'item', item, pack: null }));
                 }
             } else {
-                filteredItems.forEach((item) => {
-                    const btn = createStickerGridButton(item, currentPack);
-                    if (btn) frag.appendChild(btn);
-                });
+                filteredItems.forEach((item) => gridEntries.push({ type: 'item', item, pack: currentPack }));
             }
 
-            DOM.stickerGrid.appendChild(frag);
+            let cursor = 0;
+            const sentinel = document.createElement('div');
+            sentinel.className = 'sticker-grid-sentinel';
+
+            const renderNextBatch = (batchCount = STICKER_BATCH_SIZE) => {
+                if (cursor >= gridEntries.length) {
+                    if (sentinel.parentNode) sentinel.remove();
+                    if (gridBatchObserver) {
+                        try { gridBatchObserver.disconnect(); } catch (e) { }
+                        gridBatchObserver = null;
+                    }
+                    return;
+                }
+                const frag = document.createDocumentFragment();
+                let itemsAdded = 0;
+                while (cursor < gridEntries.length && itemsAdded < batchCount) {
+                    const entry = gridEntries[cursor++];
+                    if (entry.type === 'node') {
+                        const n = entry.build();
+                        if (n) frag.appendChild(n);
+                    } else {
+                        const btn = createStickerGridButton(entry.item, entry.pack);
+                        if (btn) {
+                            frag.appendChild(btn);
+                            itemsAdded++;
+                        }
+                    }
+                }
+                if (sentinel.parentNode === DOM.stickerGrid) {
+                    DOM.stickerGrid.insertBefore(frag, sentinel);
+                } else {
+                    DOM.stickerGrid.appendChild(frag);
+                    if (cursor < gridEntries.length) DOM.stickerGrid.appendChild(sentinel);
+                }
+                if (cursor >= gridEntries.length) {
+                    if (sentinel.parentNode) sentinel.remove();
+                    if (gridBatchObserver) {
+                        try { gridBatchObserver.disconnect(); } catch (e) { }
+                        gridBatchObserver = null;
+                    }
+                }
+            };
+
+            let initialCount = STICKER_BATCH_SIZE;
+            if (tagModeActive && activeTagItemId) {
+                const targetEntryIdx = gridEntries.findIndex((e) => e.type === 'item' && e.item && e.item.id === activeTagItemId);
+                if (targetEntryIdx >= initialCount) {
+                    initialCount = targetEntryIdx + 12;
+                }
+            }
+            renderNextBatch(initialCount);
+
+            if (cursor < gridEntries.length && typeof IntersectionObserver !== 'undefined') {
+                gridBatchObserver = new IntersectionObserver((entries) => {
+                    if (entries.some((e) => e.isIntersecting)) {
+                        requestAnimationFrame(() => renderNextBatch(STICKER_BATCH_SIZE));
+                    }
+                }, { root: DOM.stickerGrid, rootMargin: '260px' });
+                gridBatchObserver.observe(sentinel);
+            }
         }
 
         if (DOM.closeStickerPanelBtn && DOM.stickerPickerPanel) {
